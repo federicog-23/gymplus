@@ -4,437 +4,1246 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Allenamento 🏋️‍♂️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
 <style>
 :root {
-  --bg: #f0f4f8;
+  --bg: #f5f4f0;
   --card: #ffffff;
-  --accent: #2ecc71;
-  --accent-dark: #27ae60;
-  --muted: #6b7280;
-  --danger: #e74c3c;
-  --weight-color: #3498db;
+  --border: #e8e5de;
+  --text: #1a1a1a;
+  --muted: #888580;
+  --accent: #2d6a4f;
+  --accent-light: #d8f3dc;
+  --accent-dark: #1b4332;
+  --danger: #c0392b;
+  --danger-light: #fde8e6;
+  --warn: #e67e22;
+  --warn-light: #fef0e6;
+  --info: #2980b9;
+  --info-light: #e8f4fd;
+  --section-bg: #eef7ff;
+  --section-border: #3498db;
+  --weight-color: #2980b9;
   --reps-color: #e67e22;
-  --time-color: #9b59b6;
-  --edit-color: #e67e22;
-  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  --time-color: #8e44ad;
+  --header-from: #1a1a2e;
+  --header-to: #16213e;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.10);
+  font-family: 'DM Sans', system-ui, sans-serif;
 }
 
-body { margin: 0; background: var(--bg); color: #111; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; }
 
+/* HEADER */
 header {
-  text-align: center;
-  padding: 20px;
-  color: white;
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-  background: linear-gradient(135deg, #6a11cb, #2575fc);
-  background-size: 400% 400%;
-  animation: gradientAnimation 15s ease infinite;
+  background: linear-gradient(135deg, var(--header-from), var(--header-to));
+  padding: 18px 20px;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
 }
-header h1 { position: relative; z-index: 1; margin: 0; font-size: 1.8rem; }
-@keyframes gradientAnimation { 0% {background-position: 0% 50%;} 50% {background-position: 100% 50%;} 100% {background-position: 0% 50%;} }
-
-#colorBtn, #timerBtn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 30px;
-  height: 30px;
-  border-radius: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+.header-actions { display: flex; gap: 8px; }
+.icon-btn {
+  width: 36px; height: 36px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
   cursor: pointer;
-  z-index: 2;
+  transition: background 0.2s;
+  font-size: 15px;
 }
-#colorBtn { left: 10px; }
-#timerBtn { right: 10px; }
-#colorBtn i, #timerBtn i { color: white; }
+.icon-btn:hover { background: rgba(255,255,255,0.18); }
 
-.container { max-width: 800px; margin: auto; padding: 10px; }
-.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 15px; }
-.controls select, .controls button { padding: 10px; border-radius: 8px; border: 1px solid #ccc; flex: 1; cursor: pointer; }
-.btn { transition: all 0.2s; border: none; border-radius: 8px; padding: 8px 12px; }
-.btn.primary { background: var(--accent); color: white; }
-.btn.primary:hover { background: var(--accent-dark); }
-.btn.danger { background: var(--danger); color: white; }
-.btn.edit { background: var(--edit-color); color: white; }
-.btn:hover { opacity: 0.9; }
-
-.card { 
-  background: var(--card); 
-  padding: 15px; 
-  border-radius: 12px; 
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05); 
-  margin-bottom: 12px; 
-  transition: transform 0.2s; 
-  position: relative; 
-}
-.card:hover { transform: translateY(-2px); }
-
-/* pulsanti nelle sezioni: assoluti */
-.card.section .controls {
-  position: absolute;
-  bottom: 10px;
-  right: 10px;
+/* DAY TABS */
+.day-tabs {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
   display: flex;
-  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.day-tabs::-webkit-scrollbar { display: none; }
+.day-tab {
+  flex: 0 0 auto;
+  padding: 12px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: all 0.2s;
+  user-select: none;
+}
+.day-tab:hover { color: var(--text); }
+.day-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
 }
 
-/* pulsanti negli esercizi: in fondo alla card */
-.exercise .controls {
+/* CONTAINER */
+.container { max-width: 700px; margin: auto; padding: 16px 12px 80px; }
+
+/* TOOLBAR */
+.toolbar {
   display: flex;
-  justify-content: flex-end;
   gap: 8px;
-  margin-top: auto; /* spinge i pulsanti in fondo */
-  padding-top: 10px;
-  border-top: 1px solid #eee;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent-dark);
+}
+.btn-primary:hover { background: var(--accent-dark); }
+.btn-secondary {
+  background: var(--card);
+  color: var(--text);
+  border-color: var(--border);
+}
+.btn-secondary:hover { background: var(--bg); }
+.btn-danger {
+  background: var(--danger-light);
+  color: var(--danger);
+  border-color: #f5c6c2;
+}
+.btn-danger:hover { background: #fbd5d2; }
+.btn-warn {
+  background: var(--warn-light);
+  color: var(--warn);
+  border-color: #fddbb8;
+}
+.btn-warn:hover { background: #fde8cc; }
+.btn-info {
+  background: var(--info-light);
+  color: var(--info);
+  border-color: #bdd9f0;
+}
+.btn-info:hover { background: #d4e9f9; }
+.btn-sm { padding: 6px 10px; font-size: 12px; }
+.btn-icon { padding: 7px; }
+
+/* CARDS */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s, transform 0.15s;
+  position: relative;
+}
+.card:hover { box-shadow: var(--shadow-md); }
+
+/* SECTION CARD */
+.section-card {
+  background: var(--section-bg);
+  border-left: 4px solid var(--section-border);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.section-card strong {
+  font-size: 0.95rem;
+  color: #1a4a6e;
+  display: flex; align-items: center; gap: 6px;
+}
+.section-actions { display: flex; gap: 5px; flex-shrink: 0; }
+
+/* EXERCISE CARD */
+.exercise-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.exercise-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.exercise-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text);
+  flex: 1;
+}
+.exercise-actions { display: flex; gap: 5px; flex-shrink: 0; }
+
+.exercise-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.meta-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12px; font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 20px;
+}
+.chip-weight { background: var(--info-light); color: var(--weight-color); }
+.chip-reps   { background: var(--warn-light);  color: var(--warn); }
+.chip-time   { background: #f3e8ff; color: #7c3aed; }
+
+.note-box {
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: 'DM Mono', monospace;
 }
 
-/* media query mobile */
-@media (max-width: 600px) {
-  .exercise .controls,
-  .card.section .controls {
-    position: static !important;
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: wrap !important;
-    justify-content: flex-start !important;
-    margin-top: 8px;
-    gap: 5px; /* ridotto per mobile */
-  }
-
-  .exercise .controls button,
-  .card.section .controls button {
-    flex: 0 1 auto; /* non si espandono troppo */
-    min-width: 0;   /* rimuove il vincolo */
-  }
-
-    /* riduce le icone solo nelle sezioni */
-  .card.section .controls button i {
-    font-size: 0.75rem; /* icone più piccole */
-  }
+/* SERIE CHECKBOXES */
+.series-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
-
-
-
-.weight-history, .reps-history, .time-display, .note-container { 
-  font-size: 0.85rem; 
-  margin-top: 3px; 
-  font-weight: 500; 
+.series-label {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
-.weight-history { color: var(--weight-color); }
-.reps-history { color: var(--reps-color); }
-.time-display { color: var(--time-color); }
-.note-container { background: #f9f9f9; padding: 5px 8px; border-radius: 6px; border: 1px solid #ccc; white-space: pre-wrap; word-break: break-word; min-height: 20px; margin-top:5px; }
+.serie-check {
+  width: 28px; height: 28px;
+  border-radius: 6px;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  color: transparent;
+  transition: all 0.15s;
+  user-select: none;
+}
+.serie-check.done {
+  background: var(--accent);
+  border-color: var(--accent-dark);
+  color: #fff;
+}
+.rest-btn {
+  margin-left: auto;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #f3e8ff;
+  color: #7c3aed;
+  border: 1px solid #ddd0f8;
+  cursor: pointer;
+  font-weight: 500;
+  display: flex; align-items: center; gap: 4px;
+  transition: background 0.15s;
+}
+.rest-btn:hover { background: #e9d5ff; }
 
-.modal { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.3); z-index: 1000; }
-.modal.hidden { display: none; }
-.modal-content { width: 90%; max-width: 400px; padding: 20px; background: var(--card); border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
-.modal-content input, .modal-content textarea, .modal-content select { width: 100%; padding: 10px; margin-top: 8px; border-radius: 8px; border: 1px solid #ccc; }
-.modal-content textarea { resize: vertical; min-height: 60px; }
-.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 15px; }
+/* WEIGHT HISTORY */
+.weight-history-row {
+  font-size: 11px;
+  color: var(--muted);
+  font-family: 'DM Mono', monospace;
+  display: flex; align-items: center; gap: 4px;
+  flex-wrap: wrap;
+}
+.weight-entry {
+  display: inline-flex; align-items: center; gap: 3px;
+}
+.weight-entry.current { color: var(--weight-color); font-weight: 600; }
+.weight-arrow { color: var(--border); }
 
+/* DRAG HANDLE */
+.drag-handle {
+  cursor: grab;
+  color: #ccc;
+  padding: 2px 4px;
+  font-size: 14px;
+  align-self: center;
+}
+.drag-handle:active { cursor: grabbing; }
+.sortable-ghost { opacity: 0.4; }
+.sortable-chosen { box-shadow: 0 8px 24px rgba(0,0,0,0.12) !important; transform: scale(1.01); }
+
+/* MODAL */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 200;
+  padding: 16px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.2s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal-box {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  max-height: 90vh;
+  overflow-y: auto;
+  transform: translateY(10px);
+  transition: transform 0.2s;
+}
+.modal-overlay.open .modal-box { transform: translateY(0); }
+.modal-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 18px;
+  color: var(--text);
+}
+.form-group { margin-bottom: 14px; }
+.form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 5px;
+}
+.form-input, .form-textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+  transition: border-color 0.15s;
+  outline: none;
+}
+.form-input:focus, .form-textarea:focus { border-color: var(--accent); background: #fff; }
+.form-textarea { resize: vertical; min-height: 70px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+
+/* CONFIRM MODAL */
+.confirm-box {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24px;
+  width: 100%;
+  max-width: 340px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  text-align: center;
+  transform: translateY(10px);
+  transition: transform 0.2s;
+}
+.modal-overlay.open .confirm-box { transform: translateY(0); }
+.confirm-icon { font-size: 2rem; margin-bottom: 10px; }
+.confirm-msg { font-size: 15px; color: var(--text); margin-bottom: 20px; }
+.confirm-actions { display: flex; gap: 8px; justify-content: center; }
+
+/* TIMER */
+.timer-display {
+  font-size: 3rem;
+  font-weight: 600;
+  font-family: 'DM Mono', monospace;
+  color: var(--accent);
+  text-align: center;
+  margin: 16px 0;
+  letter-spacing: -0.02em;
+}
+.timer-display.urgent { color: var(--danger); animation: pulse 0.8s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.5;} }
+.quick-timers { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.timer-inputs { display: flex; gap: 8px; margin-bottom: 12px; }
+.timer-inputs input { flex:1; }
+.timer-btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* CHART MODAL */
+.chart-container { position: relative; height: 220px; margin-top: 12px; }
+
+/* EXPORT/IMPORT */
+.data-section { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* TOAST */
 .toast {
   position: fixed;
-  bottom: 20px;
+  bottom: 24px;
   left: 50%;
-  transform: translateX(-50%);
-  background: var(--accent);
-  color: white;
-  padding: 12px 20px;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transform: translateX(-50%) translateY(20px);
+  background: #1a1a1a;
+  color: #fff;
+  padding: 11px 20px;
+  border-radius: 40px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.4s;
+  transition: all 0.3s;
+  z-index: 999;
+  white-space: nowrap;
+  display: flex; align-items: center; gap: 7px;
 }
-.toast.show { opacity: 1; pointer-events: auto; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-@media (max-width: 600px) {
-  .controls { flex-direction: column; } 
-  .exercise input { width: 60px; margin-bottom: 5px; } 
-  .exercise .controls,
-  .card.section .controls {
-    position: static !important;
-    flex-wrap: wrap !important;
-    justify-content: flex-start !important;
-    margin-top: 8px;
-  }
-  .exercise .controls button,
-  .card.section .controls button { flex: 1 1 auto; min-width: 50px; }
+/* EMPTY STATE */
+.empty-state {
+  text-align: center;
+  padding: 50px 20px;
+  color: var(--muted);
+}
+.empty-state i { font-size: 2.5rem; margin-bottom: 12px; opacity: 0.4; display: block; }
+.empty-state p { font-size: 14px; margin: 0; }
+
+/* COLOR PICKER */
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin: 12px 0;
+}
+.color-swatch {
+  height: 36px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: transform 0.15s, border-color 0.15s;
+}
+.color-swatch:hover { transform: scale(1.08); }
+.color-swatch.selected { border-color: #fff; box-shadow: 0 0 0 2px var(--text); }
+
+/* PROGRESS BAR */
+.day-progress {
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.day-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 0.4s ease;
 }
 
-
+/* RESPONSIVE */
+@media (max-width: 500px) {
+  .timer-display { font-size: 2.2rem; }
+  .toolbar { flex-direction: row; }
+  .btn { flex: 1; justify-content: center; }
+}
 </style>
 </head>
 <body>
-<header>
-  <div id="colorBtn"><i class="fa fa-pencil"></i></div>
-  <h1>Allenamento 🏋️‍♂️</h1>
-  <div id="timerBtn"><i class="fa fa-clock"></i></div>
+
+<header id="appHeader">
+  <h1>🏋️‍♂️ Allenamento</h1>
+  <div class="header-actions">
+    <div class="icon-btn" id="colorBtn" title="Tema"><i class="fa fa-palette"></i></div>
+    <div class="icon-btn" id="timerBtn" title="Timer"><i class="fa fa-clock"></i></div>
+    <div class="icon-btn" id="dataBtn" title="Dati"><i class="fa fa-database"></i></div>
+  </div>
 </header>
 
-<!--
-<div id="updateBox" style="background:#fff3cd;border:1px solid #ffeeba;padding:10px;border-radius:8px;margin-bottom:10px;font-size:0.9rem;color:#856404;">
-🔔 Ultimi aggiornamenti:<br>
-- Cliccando in alto a sinistra sulla matita, puoi modificare il colore della barra superiore.<br>
-- Cliccando in alto a destra sul timer, puoi impostare il timer durante l'allenamento.<br>
-- 'Crea sezione' utile a distinguere i gruppi muscolari.<br>
-- 'Note', utile a segnare appunti sul tuo esercizio.<br>
-- Se modifichi il peso e salvi, risulterà il progressivo.<br><br>
-</div>
--->
+<div class="day-tabs" id="dayTabs"></div>
 
 <div class="container">
-  <div class="controls">
-    <select id="daySelect">
-      <option>Lunedì</option>
-      <option>Martedì</option>
-      <option>Mercoledì</option>
-      <option>Giovedì</option>
-      <option>Venerdì</option>
-      <option>Sabato</option>
-      <option>Domenica</option>
-    </select>
-    <button class="btn primary" id="addExerciseBtn"><i class="fa fa-plus"></i> Aggiungi esercizio</button>
-    <button class="btn primary" id="addSectionBtn"><i class="fa fa-folder-plus"></i> Crea sezione</button>
+  <div class="toolbar">
+    <button class="btn btn-primary" id="addExerciseBtn"><i class="fa fa-plus"></i> Esercizio</button>
+    <button class="btn btn-secondary" id="addSectionBtn"><i class="fa fa-layer-group"></i> Sezione</button>
   </div>
 
-  <h2 id="dayTitle">Lunedì</h2>
+  <div class="day-progress"><div class="day-progress-fill" id="progressFill"></div></div>
+
   <div id="exerciseContainer"></div>
 </div>
 
-<!-- Modal Esercizio -->
-<div id="modal" class="modal hidden">
- <div class="modal-content">
-  <h3 id="modalTitle">Aggiungi esercizio</h3>
-  <label>Nome esercizio</label><input id="newExerciseName" type="text">
-  <label>Peso</label><input id="newExerciseWeight" type="text">
-  <label>Ripetizioni</label><input id="newExerciseReps" type="text">
-  <label>Recupero/Tempo</label><input id="newExerciseCardio" type="text">
-  <label>Note</label><textarea id="newExerciseNotes"></textarea>
-  <div class="modal-actions">
-    <button class="btn primary" id="saveExerciseBtn">Salva</button>
-    <button class="btn danger" id="closeModalBtn">Chiudi</button>
-  </div>
- </div>
-</div>
-
-<!-- Modal Colore -->
-<div id="colorModal" class="modal hidden">
-  <div class="modal-content">
-    <h3>Scegli colore header</h3>
-    <select id="colorSelect">
-      <option value="#6a11cb">Viola</option>
-      <option value="#2575fc">Blu</option>
-      <option value="#2ecc71">Verde</option>
-      <option value="#e74c3c">Rosso</option>
-      <option value="#f39c12">Arancione</option>
-      <option value="#34495e">Grigio scuro</option>
-      <option value="#000000">Nero</option>
-    </select>
+<!-- ===================== MODAL: ESERCIZIO ===================== -->
+<div class="modal-overlay" id="exerciseModal">
+  <div class="modal-box">
+    <p class="modal-title" id="exerciseModalTitle">Aggiungi esercizio</p>
+    <div class="form-group">
+      <label class="form-label">Nome esercizio</label>
+      <input class="form-input" id="fName" type="text" placeholder="Es. Panca piana">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Peso (kg)</label>
+      <input class="form-input" id="fWeight" type="text" placeholder="Es. 80">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Serie × Ripetizioni</label>
+      <input class="form-input" id="fReps" type="text" placeholder="Es. 4×8">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Recupero / Tempo</label>
+      <input class="form-input" id="fCardio" type="text" placeholder="Es. 90s">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Note</label>
+      <textarea class="form-textarea" id="fNotes" placeholder="Indicazioni tecniche, varianti..."></textarea>
+    </div>
     <div class="modal-actions">
-      <button class="btn primary" id="applyColorBtn">Applica</button>
-      <button class="btn danger" id="closeColorModal">Chiudi</button>
+      <button class="btn btn-secondary" id="closeExerciseModal">Annulla</button>
+      <button class="btn btn-primary" id="saveExerciseBtn">Salva</button>
     </div>
   </div>
 </div>
 
-<!-- Modal Timer -->
-<div id="timerModal" class="modal hidden">
-  <div class="modal-content">
-    <h3>Timer</h3>
-    <input type="number" id="timerMinutes" placeholder="Minuti" min="0">
-    <input type="number" id="timerSeconds" placeholder="Secondi" min="0">
-    <div style="margin-top:10px; display:flex; gap:5px; flex-wrap: wrap;">
-      <button class="btn primary quickTimerBtn" data-ms="30000">30 sec</button>
-      <button class="btn primary quickTimerBtn" data-ms="60000">1 min</button>
-      <button class="btn primary quickTimerBtn" data-ms="90000">1:30</button>
-      <button class="btn primary quickTimerBtn" data-ms="120000">2 min</button>
+<!-- ===================== MODAL: SEZIONE ===================== -->
+<div class="modal-overlay" id="sectionModal">
+  <div class="modal-box">
+    <p class="modal-title" id="sectionModalTitle">Crea sezione</p>
+    <div class="form-group">
+      <label class="form-label">Nome sezione</label>
+      <input class="form-input" id="fSectionName" type="text" placeholder="Es. Petto, Schiena, Gambe...">
     </div>
-    <div class="modal-actions" style="margin-top:10px;">
-      <button class="btn primary" id="startTimerBtn">Avvia</button>
-      <button class="btn danger" id="stopTimerBtn">Ferma</button>
-      <button class="btn edit" id="resetTimerBtn">Reset</button>
-      <button class="btn danger" id="closeTimerModal">Chiudi</button>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="closeSectionModal">Annulla</button>
+      <button class="btn btn-primary" id="saveSectionBtn">Salva</button>
     </div>
-    <div style="margin-top:10px; font-size:1.2rem;" id="timerDisplay">00:00.00</div>
+  </div>
+</div>
+
+<!-- ===================== MODAL: CONFERMA ELIMINA ===================== -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="confirm-box">
+    <div class="confirm-icon">🗑️</div>
+    <p class="confirm-msg" id="confirmMsg">Vuoi eliminare questo elemento?</p>
+    <div class="confirm-actions">
+      <button class="btn btn-secondary" id="confirmCancel">Annulla</button>
+      <button class="btn btn-danger" id="confirmOk">Elimina</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL: TIMER ===================== -->
+<div class="modal-overlay" id="timerModal">
+  <div class="modal-box">
+    <p class="modal-title">⏱ Timer recupero</p>
+    <div class="timer-display" id="timerDisplay">00:00</div>
+    <div class="quick-timers">
+      <button class="btn btn-secondary btn-sm quickTimer" data-ms="30000">30s</button>
+      <button class="btn btn-secondary btn-sm quickTimer" data-ms="60000">1 min</button>
+      <button class="btn btn-secondary btn-sm quickTimer" data-ms="90000">1:30</button>
+      <button class="btn btn-secondary btn-sm quickTimer" data-ms="120000">2 min</button>
+      <button class="btn btn-secondary btn-sm quickTimer" data-ms="180000">3 min</button>
+    </div>
+    <div class="timer-inputs">
+      <input class="form-input" type="number" id="timerMin" placeholder="Min" min="0">
+      <input class="form-input" type="number" id="timerSec" placeholder="Sec" min="0">
+    </div>
+    <div class="timer-btn-row">
+      <button class="btn btn-primary" id="startTimer">Avvia</button>
+      <button class="btn btn-secondary" id="stopTimer">Pausa</button>
+      <button class="btn btn-warn" id="resetTimer">Reset</button>
+      <button class="btn btn-secondary" id="closeTimerModal" style="margin-left:auto">Chiudi</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL: COLORE ===================== -->
+<div class="modal-overlay" id="colorModal">
+  <div class="modal-box">
+    <p class="modal-title">Tema app</p>
+    <p style="font-size:13px;color:var(--muted);margin:0 0 10px">Scegli il colore dell'header</p>
+    <div class="color-grid" id="colorGrid"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="closeColorModal">Chiudi</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL: DATI ===================== -->
+<div class="modal-overlay" id="dataModal">
+  <div class="modal-box">
+    <p class="modal-title">💾 Gestione dati</p>
+    <p style="font-size:13px;color:var(--muted);margin:0 0 14px">Esporta o importa tutti i tuoi allenamenti in formato JSON. Utile come backup o per trasferire i dati su un altro dispositivo.</p>
+    <div class="data-section">
+      <button class="btn btn-primary" id="exportBtn"><i class="fa fa-download"></i> Esporta JSON</button>
+      <label class="btn btn-secondary" style="cursor:pointer">
+        <i class="fa fa-upload"></i> Importa JSON
+        <input type="file" id="importFile" accept=".json" style="display:none">
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="closeDataModal">Chiudi</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL: GRAFICO ===================== -->
+<div class="modal-overlay" id="chartModal">
+  <div class="modal-box">
+    <p class="modal-title" id="chartModalTitle">Progressione pesi</p>
+    <div class="chart-container">
+      <canvas id="weightChart"></canvas>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="closeChartModal">Chiudi</button>
+    </div>
   </div>
 </div>
 
 <div id="toast" class="toast"></div>
 
 <script>
-// --- COLORI ---
-const header = document.querySelector("header");
-const colorBtn = document.getElementById("colorBtn");
-const colorModal = document.getElementById("colorModal");
-const colorSelect = document.getElementById("colorSelect");
-const applyColorBtn = document.getElementById("applyColorBtn");
-const closeColorModal = document.getElementById("closeColorModal");
-const savedColor = localStorage.getItem("headerColor");
-if(savedColor){ header.style.background = savedColor; colorBtn.style.background = savedColor; }
+// ===================== STORAGE =====================
+const STORAGE_KEY = "gym_v2";
+function loadData() { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+function saveData(d) { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); }
 
-colorBtn.addEventListener("click", ()=>colorModal.classList.remove("hidden"));
-closeColorModal.addEventListener("click", ()=>colorModal.classList.add("hidden"));
-applyColorBtn.addEventListener("click", ()=>{
-  const val = colorSelect.value;
-  header.style.background = val; colorBtn.style.background = val;
-  localStorage.setItem("headerColor", val);
-  colorModal.classList.add("hidden");
-});
+// ===================== STATO =====================
+const DAYS = ["Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato","Domenica"];
+let currentDay = DAYS[new Date().getDay() === 0 ? 6 : new Date().getDay() - 1];
+let editIndex = null;
+let editType = null; // 'exercise' | 'section'
+let confirmCallback = null;
+let timerInterval = null;
+let totalMs = 0;
+let chartInstance = null;
 
-// --- TIMER ---
-const timerBtn = document.getElementById("timerBtn");
-const timerModal = document.getElementById("timerModal");
-const closeTimerModal = document.getElementById("closeTimerModal");
-const timerMinutes = document.getElementById("timerMinutes");
-const timerSeconds = document.getElementById("timerSeconds");
-const startTimerBtn = document.getElementById("startTimerBtn");
-const stopTimerBtn = document.getElementById("stopTimerBtn");
-const resetTimerBtn = document.getElementById("resetTimerBtn");
-const timerDisplay = document.getElementById("timerDisplay");
-const quickTimerBtns = document.querySelectorAll(".quickTimerBtn");
-let timerInterval=null,totalMilliseconds=0;
+// session-only checkboxes: { day: { index: { serie: bool } } }
+let sessionChecks = {};
 
-timerBtn.addEventListener("click", ()=>timerModal.classList.remove("hidden"));
-closeTimerModal.addEventListener("click", ()=>{
-  timerModal.classList.add("hidden");
-  clearInterval(timerInterval); totalMilliseconds=0; updateTimerDisplay();
-});
-function updateTimerDisplay(){
-  const m=Math.floor(totalMilliseconds/60000);
-  const s=Math.floor((totalMilliseconds%60000)/1000);
-  const cs=Math.floor((totalMilliseconds%1000)/10);
-  timerDisplay.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}.${String(cs).padStart(2,'0')}`;
+// ===================== COLORS =====================
+const COLORS = [
+  { label:"Notte", from:"#1a1a2e", to:"#16213e" },
+  { label:"Foresta", from:"#1b4332", to:"#2d6a4f" },
+  { label:"Oceano", from:"#0a2e4a", to:"#1a5276" },
+  { label:"Grafite", from:"#2c2c2c", to:"#444" },
+  { label:"Viola", from:"#3d1c6e", to:"#6a11cb" },
+  { label:"Tramonto", from:"#7b241c", to:"#e74c3c" },
+  { label:"Ambra", from:"#7d6608", to:"#d4ac0d" },
+  { label:"Indaco", from:"#1a237e", to:"#283593" },
+  { label:"Ruggine", from:"#6e2c00", to:"#d35400" },
+  { label:"Rosa", from:"#6d1c45", to:"#c0392b" },
+];
+
+function applyHeaderColor(from, to) {
+  const h = document.getElementById("appHeader");
+  h.style.background = `linear-gradient(135deg, ${from}, ${to})`;
 }
-startTimerBtn.addEventListener("click", ()=>{
-  const m=parseInt(timerMinutes.value)||0,s=parseInt(timerSeconds.value)||0;
-  totalMilliseconds=m*60000+s*1000; startInterval();
-});
-stopTimerBtn.addEventListener("click", ()=>clearInterval(timerInterval));
-resetTimerBtn.addEventListener("click", ()=>{ clearInterval(timerInterval); totalMilliseconds=0; updateTimerDisplay(); showToast("Timer resettato!"); });
-quickTimerBtns.forEach(b=>b.addEventListener("click",()=>{ totalMilliseconds=parseInt(b.dataset.ms); startInterval(); }));
-function startInterval(){
-  clearInterval(timerInterval);
-  updateTimerDisplay();
-  timerInterval=setInterval(()=>{
-    if(totalMilliseconds<=0){ clearInterval(timerInterval); showToast("Timer terminato!"); return; }
-    totalMilliseconds-=10; updateTimerDisplay();
-  },10);
+function loadSavedColor() {
+  const c = localStorage.getItem("headerColor");
+  if (c) { const p = JSON.parse(c); applyHeaderColor(p.from, p.to); }
 }
+loadSavedColor();
 
-// --- TOAST ---
-const toast=document.getElementById("toast");
-function showToast(msg){ toast.textContent=msg; toast.classList.add("show"); setTimeout(()=>toast.classList.remove("show"),2000); }
-
-// --- DATI E ESECUZIONE ---
-const STORAGE_KEY="gym_notes_premium";
-const daySelect=document.getElementById("daySelect");
-const dayTitle=document.getElementById("dayTitle");
-const exerciseContainer=document.getElementById("exerciseContainer");
-const addExerciseBtn=document.getElementById("addExerciseBtn");
-const addSectionBtn=document.getElementById("addSectionBtn");
-const modal=document.getElementById("modal");
-const saveExerciseBtn=document.getElementById("saveExerciseBtn");
-const closeModalBtn=document.getElementById("closeModalBtn");
-const newExerciseName=document.getElementById("newExerciseName");
-const newExerciseWeight=document.getElementById("newExerciseWeight");
-const newExerciseReps=document.getElementById("newExerciseReps");
-const newExerciseCardio=document.getElementById("newExerciseCardio");
-const newExerciseNotes=document.getElementById("newExerciseNotes");
-const modalTitle=document.getElementById("modalTitle");
-let editIndex=null;
-
-function loadData(){ return JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}"); }
-function saveData(d){ localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); }
-
-function renderExercises(){
-  const data=loadData(); const day=daySelect.value;
-  dayTitle.textContent=day;
-  const exercises=data[day]||[];
-  exerciseContainer.innerHTML="";
-  exercises.forEach((ex,index)=>{
-    const div=document.createElement("div");
-    if(ex.isSection){
-      div.classList.add("card","section");
-      div.style.background="#d1ecf1"; div.style.borderLeft="5px solid #17a2b8";
-      div.innerHTML=`<strong style="font-size:1.1rem;">📌 ${ex.sectionName}</strong><div class="controls">
-        <button class="btn" onclick="editSection('${day}',${index})"><i class="fa fa-pencil"></i></button>
-        <button class="btn danger" onclick="deleteExercise('${day}',${index})"><i class="fa fa-trash"></i></button>
-        <button class="btn" onclick="moveUp('${day}',${index})"><i class="fa fa-arrow-up"></i></button>
-        <button class="btn" onclick="moveDown('${day}',${index})"><i class="fa fa-arrow-down"></i></button>
-      </div>`; exerciseContainer.appendChild(div); return; }
-
-    div.classList.add("card","exercise");
-    let infoHTML=`<strong>${ex.name}</strong>`;
-    if(ex.weightHistory?.length) infoHTML+=`<div class="weight-history"><i class="fa fa-dumbbell"></i> ${ex.weightHistory.join(" → ")}</div>`;
-    if(ex.reps) infoHTML+=`<div class="reps-history"><i class="fa fa-repeat"></i> ${ex.reps}</div>`;
-    if(ex.cardio) infoHTML+=`<div class="time-display"><i class="fa fa-clock"></i> ${ex.cardio}</div>`;
-    if(ex.notes) infoHTML+=`<div class="note-container"><i class="fa fa-sticky-note"></i> ${ex.notes}</div>`;
-    div.innerHTML=`<div class="info">${infoHTML}</div><div class="controls">
-      <button class="btn edit" onclick="editExercise('${day}',${index})"><i class="fa fa-pencil"></i></button>
-      <button class="btn danger" onclick="deleteExercise('${day}',${index})"><i class="fa fa-trash"></i></button>
-      <button class="btn" onclick="moveUp('${day}',${index})"><i class="fa fa-arrow-up"></i></button>
-      <button class="btn" onclick="moveDown('${day}',${index})"><i class="fa fa-arrow-down"></i></button>
-    </div>`; exerciseContainer.appendChild(div);
+function buildColorGrid() {
+  const grid = document.getElementById("colorGrid");
+  const saved = localStorage.getItem("headerColor");
+  const savedParsed = saved ? JSON.parse(saved) : null;
+  grid.innerHTML = "";
+  COLORS.forEach(c => {
+    const el = document.createElement("div");
+    el.className = "color-swatch" + (savedParsed && savedParsed.from === c.from ? " selected" : "");
+    el.style.background = `linear-gradient(135deg, ${c.from}, ${c.to})`;
+    el.title = c.label;
+    el.addEventListener("click", () => {
+      document.querySelectorAll(".color-swatch").forEach(s => s.classList.remove("selected"));
+      el.classList.add("selected");
+      applyHeaderColor(c.from, c.to);
+      localStorage.setItem("headerColor", JSON.stringify({ from: c.from, to: c.to }));
+    });
+    grid.appendChild(el);
   });
 }
 
-addExerciseBtn.addEventListener("click",()=>{
-  modalTitle.textContent="Aggiungi esercizio";
-  newExerciseName.value=newExerciseWeight.value=newExerciseReps.value=newExerciseCardio.value=newExerciseNotes.value="";
-  saveExerciseBtn.textContent="Salva"; saveExerciseBtn.classList.add("primary"); saveExerciseBtn.classList.remove("edit");
-  editIndex=null; modal.classList.remove("hidden");
-});
-
-saveExerciseBtn.addEventListener("click",()=>{
-  const name=newExerciseName.value.trim(), weight=newExerciseWeight.value.trim(), reps=newExerciseReps.value.trim(), cardio=newExerciseCardio.value.trim(), notes=newExerciseNotes.value.trim();
-  if(!name)return alert("Inserisci un nome.");
-  const data=loadData(); const day=daySelect.value; if(!data[day]) data[day]=[];
-  if(editIndex!==null){
-    const ex=data[day][editIndex]; ex.name=name;
-    if(weight){ if(!ex.weightHistory) ex.weightHistory=[]; const last=ex.weightHistory[ex.weightHistory.length-1]; if(last!==weight) ex.weightHistory.push(weight);}
-    ex.reps=reps||null; ex.cardio=cardio||null; ex.notes=notes||null;
-    showToast("Esercizio aggiornato!");
-  }else{
-    data[day].push({name, weightHistory: weight?[weight]:[], reps: reps||null, cardio: cardio||null, notes: notes||null});
-    showToast("Esercizio aggiunto!");
-  }
-  saveData(data); modal.classList.add("hidden"); renderExercises();
-});
-
-function editExercise(day,index){
-  const data=loadData(); const ex=data[day][index];
-  newExerciseName.value=ex.name;
-  newExerciseWeight.value=ex.weightHistory?.[ex.weightHistory.length-1]||"";
-  newExerciseReps.value=ex.reps||""; newExerciseCardio.value=ex.cardio||""; newExerciseNotes.value=ex.notes||"";
-  modalTitle.textContent="Modifica esercizio"; saveExerciseBtn.textContent="Aggiorna";
-  saveExerciseBtn.classList.remove("primary"); saveExerciseBtn.classList.add("edit");
-  editIndex=index; modal.classList.remove("hidden");
+// ===================== TOAST =====================
+function showToast(msg, icon = "✓") {
+  const t = document.getElementById("toast");
+  t.innerHTML = `<span>${icon}</span> ${msg}`;
+  t.classList.add("show");
+  clearTimeout(t._timeout);
+  t._timeout = setTimeout(() => t.classList.remove("show"), 2500);
 }
 
-closeModalBtn.addEventListener("click",()=>modal.classList.add("hidden"));
+// ===================== MODAL HELPERS =====================
+function openModal(id) { document.getElementById(id).classList.add("open"); }
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
-addSectionBtn.addEventListener("click",()=>{
-  const name=prompt("Nome sezione:"); if(!name||name.trim()==="")return;
-  const data=loadData(); const day=daySelect.value; if(!data[day])data[day]=[];
-  data[day].push({isSection:true, sectionName:name.trim()}); saveData(data); renderExercises(); showToast("Sezione aggiunta!");
+// ===================== CONFIRM MODAL =====================
+function confirmAction(msg, cb) {
+  document.getElementById("confirmMsg").textContent = msg;
+  confirmCallback = cb;
+  openModal("confirmModal");
+}
+document.getElementById("confirmOk").addEventListener("click", () => {
+  closeModal("confirmModal");
+  if (confirmCallback) confirmCallback();
+});
+document.getElementById("confirmCancel").addEventListener("click", () => closeModal("confirmModal"));
+
+// Close modals on overlay click
+document.querySelectorAll(".modal-overlay").forEach(overlay => {
+  overlay.addEventListener("click", e => {
+    if (e.target === overlay) overlay.classList.remove("open");
+  });
 });
 
-function editSection(day,index){ const data=loadData(); const ex=data[day][index]; const newName=prompt("Rinomina sezione:",ex.sectionName); if(newName&&newName.trim()!==""){ ex.sectionName=newName.trim(); saveData(data); renderExercises(); showToast("Sezione aggiornata!"); } }
-function deleteExercise(day,index){ if(!confirm("Vuoi eliminare questo elemento?"))return; const data=loadData(); data[day].splice(index,1); saveData(data); renderExercises(); showToast("Elemento eliminato!"); }
-function moveUp(day,index){ if(index===0)return; const data=loadData(); [data[day][index-1],data[day][index]]=[data[day][index],data[day][index-1]]; saveData(data); renderExercises(); }
-function moveDown(day,index){ const data=loadData(); if(index===data[day].length-1)return; [data[day][index+1],data[day][index]]=[data[day][index],data[day][index+1]]; saveData(data); renderExercises(); }
+// ===================== DAY TABS =====================
+function buildTabs() {
+  const tabs = document.getElementById("dayTabs");
+  tabs.innerHTML = "";
+  DAYS.forEach(day => {
+    const tab = document.createElement("div");
+    tab.className = "day-tab" + (day === currentDay ? " active" : "");
+    tab.textContent = day;
+    tab.addEventListener("click", () => {
+      currentDay = day;
+      document.querySelectorAll(".day-tab").forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      renderExercises();
+    });
+    tabs.appendChild(tab);
+  });
+}
+buildTabs();
 
-daySelect.addEventListener("change",renderExercises);
+// ===================== PROGRESS BAR =====================
+function updateProgress() {
+  const data = loadData();
+  const exercises = (data[currentDay] || []).filter(e => !e.isSection);
+  const checks = sessionChecks[currentDay] || {};
+  let total = 0, done = 0;
+  exercises.forEach((ex, i) => {
+    const serieCount = parseSeriesCount(ex.reps);
+    total += serieCount;
+    const exChecks = checks[i] || {};
+    for (let s = 0; s < serieCount; s++) {
+      if (exChecks[s]) done++;
+    }
+  });
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById("progressFill").style.width = pct + "%";
+}
+
+function parseSeriesCount(repsStr) {
+  if (!repsStr) return 3;
+  const m = repsStr.match(/^(\d+)/);
+  return m ? parseInt(m[1]) : 3;
+}
+
+// ===================== RENDER =====================
+function renderExercises() {
+  const data = loadData();
+  const items = data[currentDay] || [];
+  const container = document.getElementById("exerciseContainer");
+  container.innerHTML = "";
+
+  if (items.length === 0) {
+    container.innerHTML = `<div class="empty-state"><i class="fa fa-dumbbell"></i><p>Nessun esercizio per ${currentDay}.<br>Aggiungi il primo esercizio!</p></div>`;
+    updateProgress();
+    return;
+  }
+
+  // Map real indices (including sections) for sortable
+  items.forEach((ex, index) => {
+    if (ex.isSection) {
+      renderSection(ex, index, container);
+    } else {
+      renderExercise(ex, index, container);
+    }
+  });
+
+  initSortable(container);
+  updateProgress();
+}
+
+function renderSection(ex, index, container) {
+  const div = document.createElement("div");
+  div.className = "section-card";
+  div.dataset.index = index;
+  div.innerHTML = `
+    <strong><i class="fa fa-grip-dots-vertical drag-handle" style="cursor:grab;color:#93c5e8;font-size:13px"></i>
+      📌 ${escHtml(ex.sectionName)}
+    </strong>
+    <div class="section-actions">
+      <button class="btn btn-info btn-sm btn-icon" data-action="editSection" data-index="${index}" title="Rinomina"><i class="fa fa-pencil"></i></button>
+      <button class="btn btn-danger btn-sm btn-icon" data-action="delete" data-index="${index}" title="Elimina"><i class="fa fa-trash"></i></button>
+      <button class="btn btn-secondary btn-sm btn-icon" data-action="moveUp" data-index="${index}" title="Su"><i class="fa fa-arrow-up"></i></button>
+      <button class="btn btn-secondary btn-sm btn-icon" data-action="moveDown" data-index="${index}" title="Giù"><i class="fa fa-arrow-down"></i></button>
+    </div>`;
+  container.appendChild(div);
+}
+
+function renderExercise(ex, index, container) {
+  const div = document.createElement("div");
+  div.className = "card exercise-card";
+  div.dataset.index = index;
+
+  // Header
+  let headerHTML = `<div class="exercise-header">
+    <div style="display:flex;align-items:center;gap:8px;flex:1">
+      <span class="drag-handle"><i class="fa fa-grip-dots-vertical" style="color:#ccc"></i></span>
+      <span class="exercise-name">${escHtml(ex.name)}</span>
+    </div>
+    <div class="exercise-actions">`;
+
+  if (ex.weightHistory && ex.weightHistory.length > 1) {
+    headerHTML += `<button class="btn btn-info btn-sm btn-icon" data-action="showChart" data-index="${index}" title="Grafico progressione"><i class="fa fa-chart-line"></i></button>`;
+  }
+  headerHTML += `
+      <button class="btn btn-warn btn-sm btn-icon" data-action="edit" data-index="${index}" title="Modifica"><i class="fa fa-pencil"></i></button>
+      <button class="btn btn-danger btn-sm btn-icon" data-action="delete" data-index="${index}" title="Elimina"><i class="fa fa-trash"></i></button>
+      <button class="btn btn-secondary btn-sm btn-icon" data-action="moveUp" data-index="${index}" title="Su"><i class="fa fa-arrow-up"></i></button>
+      <button class="btn btn-secondary btn-sm btn-icon" data-action="moveDown" data-index="${index}" title="Giù"><i class="fa fa-arrow-down"></i></button>
+    </div>
+  </div>`;
+
+  // Meta chips
+  let metaHTML = `<div class="exercise-meta">`;
+  if (ex.weightHistory && ex.weightHistory.length) {
+    const cur = ex.weightHistory[ex.weightHistory.length - 1];
+    metaHTML += `<span class="meta-chip chip-weight"><i class="fa fa-dumbbell"></i> ${escHtml(cur.weight || cur)}</span>`;
+  }
+  if (ex.reps) metaHTML += `<span class="meta-chip chip-reps"><i class="fa fa-repeat"></i> ${escHtml(ex.reps)}</span>`;
+  if (ex.cardio) metaHTML += `<span class="meta-chip chip-time"><i class="fa fa-clock"></i> ${escHtml(ex.cardio)}</span>`;
+  metaHTML += `</div>`;
+
+  // Weight history trail
+  let historyHTML = "";
+  if (ex.weightHistory && ex.weightHistory.length > 1) {
+    const entries = ex.weightHistory.slice(-6);
+    historyHTML = `<div class="weight-history-row"><i class="fa fa-arrow-trend-up" style="color:var(--accent)"></i>`;
+    entries.forEach((e, i) => {
+      const isCurrent = i === entries.length - 1;
+      const weight = typeof e === "object" ? e.weight : e;
+      const date = typeof e === "object" && e.date ? `<span style="color:var(--muted);font-size:10px">(${e.date})</span>` : "";
+      historyHTML += `<span class="weight-entry${isCurrent ? " current" : ""}">${escHtml(weight)} ${date}</span>`;
+      if (i < entries.length - 1) historyHTML += `<span class="weight-arrow">→</span>`;
+    });
+    historyHTML += `</div>`;
+  }
+
+  // Serie checkboxes
+  const serieCount = parseSeriesCount(ex.reps);
+  const checks = (sessionChecks[currentDay] || {})[index] || {};
+  let seriesHTML = `<div class="series-row"><span class="series-label">Serie</span>`;
+  for (let s = 0; s < serieCount; s++) {
+    const done = checks[s] ? "done" : "";
+    seriesHTML += `<div class="serie-check ${done}" data-action="toggleSerie" data-index="${index}" data-serie="${s}">${done ? "✓" : ""}</div>`;
+  }
+  if (ex.cardio) {
+    const ms = parseRecuperoMs(ex.cardio);
+    seriesHTML += `<button class="rest-btn" data-action="startRest" data-ms="${ms}"><i class="fa fa-clock"></i> Recupero</button>`;
+  }
+  seriesHTML += `</div>`;
+
+  // Note
+  let noteHTML = "";
+  if (ex.notes) noteHTML = `<div class="note-box"><i class="fa fa-note-sticky" style="color:var(--muted);margin-right:5px"></i>${escHtml(ex.notes)}</div>`;
+
+  div.innerHTML = headerHTML + metaHTML + historyHTML + seriesHTML + noteHTML;
+  container.appendChild(div);
+}
+
+function parseRecuperoMs(str) {
+  if (!str) return 90000;
+  const m = str.match(/(\d+)/g);
+  if (!m) return 90000;
+  if (str.includes(":")) return parseInt(m[0]) * 60000 + (parseInt(m[1]) || 0) * 1000;
+  if (str.toLowerCase().includes("min")) return parseInt(m[0]) * 60000;
+  return parseInt(m[0]) * 1000;
+}
+
+function escHtml(str) {
+  if (!str) return "";
+  return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+// ===================== SORTABLE =====================
+function initSortable(container) {
+  if (container._sortable) container._sortable.destroy();
+  container._sortable = Sortable.create(container, {
+    animation: 150,
+    ghostClass: "sortable-ghost",
+    chosenClass: "sortable-chosen",
+    handle: ".drag-handle",
+    onEnd(evt) {
+      const data = loadData();
+      const items = data[currentDay] || [];
+      const moved = items.splice(evt.oldIndex, 1)[0];
+      items.splice(evt.newIndex, 0, moved);
+      data[currentDay] = items;
+      saveData(data);
+      renderExercises();
+      showToast("Ordine aggiornato");
+    }
+  });
+}
+
+// ===================== EVENT DELEGATION =====================
+document.getElementById("exerciseContainer").addEventListener("click", e => {
+  const target = e.target.closest("[data-action]");
+  if (!target) return;
+  const action = target.dataset.action;
+  const index = parseInt(target.dataset.index);
+
+  if (action === "edit") openEditExercise(index);
+  if (action === "editSection") openEditSection(index);
+  if (action === "delete") {
+    const data = loadData();
+    const name = data[currentDay][index].name || data[currentDay][index].sectionName;
+    confirmAction(`Eliminare "${name}"?`, () => {
+      deleteItem(index);
+    });
+  }
+  if (action === "moveUp") moveItem(index, -1);
+  if (action === "moveDown") moveItem(index, 1);
+  if (action === "toggleSerie") toggleSerie(index, parseInt(target.dataset.serie), target);
+  if (action === "showChart") showChart(index);
+  if (action === "startRest") {
+    totalMs = parseInt(target.dataset.ms);
+    openModal("timerModal");
+    startTimerInterval();
+  }
+});
+
+// ===================== SERIE CHECKS =====================
+function toggleSerie(exIndex, serie, el) {
+  if (!sessionChecks[currentDay]) sessionChecks[currentDay] = {};
+  if (!sessionChecks[currentDay][exIndex]) sessionChecks[currentDay][exIndex] = {};
+  const cur = sessionChecks[currentDay][exIndex][serie];
+  sessionChecks[currentDay][exIndex][serie] = !cur;
+  el.classList.toggle("done", !cur);
+  el.textContent = !cur ? "✓" : "";
+  updateProgress();
+}
+
+// ===================== CRUD =====================
+function deleteItem(index) {
+  const data = loadData();
+  data[currentDay].splice(index, 1);
+  saveData(data);
+  renderExercises();
+  showToast("Eliminato", "🗑️");
+}
+
+function moveItem(index, dir) {
+  const data = loadData();
+  const items = data[currentDay] || [];
+  const newIndex = index + dir;
+  if (newIndex < 0 || newIndex >= items.length) return;
+  [items[index], items[newIndex]] = [items[newIndex], items[index]];
+  data[currentDay] = items;
+  saveData(data);
+  renderExercises();
+}
+
+// ===================== ESERCIZIO MODAL =====================
+document.getElementById("addExerciseBtn").addEventListener("click", () => {
+  editIndex = null;
+  document.getElementById("exerciseModalTitle").textContent = "Aggiungi esercizio";
+  document.getElementById("saveExerciseBtn").textContent = "Aggiungi";
+  ["fName","fWeight","fReps","fCardio","fNotes"].forEach(id => document.getElementById(id).value = "");
+  openModal("exerciseModal");
+  document.getElementById("fName").focus();
+});
+
+function openEditExercise(index) {
+  const data = loadData();
+  const ex = data[currentDay][index];
+  editIndex = index;
+  document.getElementById("exerciseModalTitle").textContent = "Modifica esercizio";
+  document.getElementById("saveExerciseBtn").textContent = "Aggiorna";
+  document.getElementById("fName").value = ex.name || "";
+  const lastW = ex.weightHistory?.length ? (typeof ex.weightHistory[ex.weightHistory.length-1] === "object" ? ex.weightHistory[ex.weightHistory.length-1].weight : ex.weightHistory[ex.weightHistory.length-1]) : "";
+  document.getElementById("fWeight").value = lastW;
+  document.getElementById("fReps").value = ex.reps || "";
+  document.getElementById("fCardio").value = ex.cardio || "";
+  document.getElementById("fNotes").value = ex.notes || "";
+  openModal("exerciseModal");
+  document.getElementById("fName").focus();
+}
+
+document.getElementById("saveExerciseBtn").addEventListener("click", () => {
+  const name = document.getElementById("fName").value.trim();
+  const weight = document.getElementById("fWeight").value.trim();
+  const reps = document.getElementById("fReps").value.trim();
+  const cardio = document.getElementById("fCardio").value.trim();
+  const notes = document.getElementById("fNotes").value.trim();
+  if (!name) { document.getElementById("fName").focus(); return; }
+
+  const data = loadData();
+  if (!data[currentDay]) data[currentDay] = [];
+  const today = new Date().toLocaleDateString("it-IT", { day:"2-digit", month:"2-digit" });
+
+  if (editIndex !== null) {
+    const ex = data[currentDay][editIndex];
+    ex.name = name;
+    if (weight) {
+      if (!ex.weightHistory) ex.weightHistory = [];
+      const last = ex.weightHistory.length ? (typeof ex.weightHistory[ex.weightHistory.length-1] === "object" ? ex.weightHistory[ex.weightHistory.length-1].weight : ex.weightHistory[ex.weightHistory.length-1]) : null;
+      if (last !== weight) ex.weightHistory.push({ weight, date: today });
+    }
+    ex.reps = reps || null;
+    ex.cardio = cardio || null;
+    ex.notes = notes || null;
+    showToast("Esercizio aggiornato", "✏️");
+  } else {
+    data[currentDay].push({
+      name,
+      weightHistory: weight ? [{ weight, date: today }] : [],
+      reps: reps || null,
+      cardio: cardio || null,
+      notes: notes || null
+    });
+    showToast("Esercizio aggiunto", "💪");
+  }
+
+  saveData(data);
+  closeModal("exerciseModal");
+  renderExercises();
+});
+
+document.getElementById("closeExerciseModal").addEventListener("click", () => closeModal("exerciseModal"));
+
+// Enter key to save
+document.getElementById("exerciseModal").addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.tagName !== "TEXTAREA") document.getElementById("saveExerciseBtn").click();
+});
+
+// ===================== SEZIONE MODAL =====================
+document.getElementById("addSectionBtn").addEventListener("click", () => {
+  editIndex = null;
+  document.getElementById("sectionModalTitle").textContent = "Crea sezione";
+  document.getElementById("saveSectionBtn").textContent = "Crea";
+  document.getElementById("fSectionName").value = "";
+  openModal("sectionModal");
+  document.getElementById("fSectionName").focus();
+});
+
+function openEditSection(index) {
+  const data = loadData();
+  editIndex = index;
+  document.getElementById("sectionModalTitle").textContent = "Rinomina sezione";
+  document.getElementById("saveSectionBtn").textContent = "Salva";
+  document.getElementById("fSectionName").value = data[currentDay][index].sectionName;
+  openModal("sectionModal");
+  document.getElementById("fSectionName").focus();
+}
+
+document.getElementById("saveSectionBtn").addEventListener("click", () => {
+  const name = document.getElementById("fSectionName").value.trim();
+  if (!name) return;
+  const data = loadData();
+  if (!data[currentDay]) data[currentDay] = [];
+  if (editIndex !== null) {
+    data[currentDay][editIndex].sectionName = name;
+    showToast("Sezione rinominata", "📌");
+  } else {
+    data[currentDay].push({ isSection: true, sectionName: name });
+    showToast("Sezione aggiunta", "📌");
+  }
+  saveData(data);
+  closeModal("sectionModal");
+  renderExercises();
+});
+
+document.getElementById("closeSectionModal").addEventListener("click", () => closeModal("sectionModal"));
+document.getElementById("sectionModal").addEventListener("keydown", e => {
+  if (e.key === "Enter") document.getElementById("saveSectionBtn").click();
+});
+
+// ===================== TIMER =====================
+document.getElementById("timerBtn").addEventListener("click", () => openModal("timerModal"));
+document.getElementById("closeTimerModal").addEventListener("click", () => {
+  closeModal("timerModal");
+  clearInterval(timerInterval);
+  timerInterval = null;
+});
+
+function updateTimerDisplay() {
+  const m = Math.floor(totalMs / 60000);
+  const s = Math.floor((totalMs % 60000) / 1000);
+  const display = document.getElementById("timerDisplay");
+  display.textContent = `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+  display.classList.toggle("urgent", totalMs > 0 && totalMs <= 10000);
+}
+
+function startTimerInterval() {
+  clearInterval(timerInterval);
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    if (totalMs <= 0) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      document.getElementById("timerDisplay").textContent = "00:00";
+      document.getElementById("timerDisplay").classList.remove("urgent");
+      showToast("⏱ Recupero terminato!", "🔔");
+      if (navigator.vibrate) navigator.vibrate([300, 100, 300]);
+      return;
+    }
+    totalMs -= 1000;
+    updateTimerDisplay();
+  }, 1000);
+}
+
+document.getElementById("startTimer").addEventListener("click", () => {
+  const m = parseInt(document.getElementById("timerMin").value) || 0;
+  const s = parseInt(document.getElementById("timerSec").value) || 0;
+  totalMs = m * 60000 + s * 1000;
+  startTimerInterval();
+});
+
+document.getElementById("stopTimer").addEventListener("click", () => {
+  clearInterval(timerInterval);
+  timerInterval = null;
+});
+
+document.getElementById("resetTimer").addEventListener("click", () => {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  totalMs = 0;
+  updateTimerDisplay();
+  showToast("Timer resettato");
+});
+
+document.querySelectorAll(".quickTimer").forEach(btn => {
+  btn.addEventListener("click", () => {
+    totalMs = parseInt(btn.dataset.ms);
+    startTimerInterval();
+  });
+});
+
+// ===================== COLORE =====================
+document.getElementById("colorBtn").addEventListener("click", () => {
+  buildColorGrid();
+  openModal("colorModal");
+});
+document.getElementById("closeColorModal").addEventListener("click", () => closeModal("colorModal"));
+
+// ===================== DATI =====================
+document.getElementById("dataBtn").addEventListener("click", () => openModal("dataModal"));
+document.getElementById("closeDataModal").addEventListener("click", () => closeModal("dataModal"));
+
+document.getElementById("exportBtn").addEventListener("click", () => {
+  const data = loadData();
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `allenamento_backup_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("Backup esportato!", "💾");
+});
+
+document.getElementById("importFile").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = evt => {
+    try {
+      const parsed = JSON.parse(evt.target.result);
+      confirmAction("Sovrascrivere tutti i dati esistenti con il file importato?", () => {
+        saveData(parsed);
+        closeModal("dataModal");
+        renderExercises();
+        showToast("Dati importati!", "✅");
+      });
+    } catch {
+      showToast("File JSON non valido", "❌");
+    }
+    e.target.value = "";
+  };
+  reader.readAsText(file);
+});
+
+// ===================== GRAFICO =====================
+function showChart(index) {
+  const data = loadData();
+  const ex = data[currentDay][index];
+  document.getElementById("chartModalTitle").textContent = `📈 ${ex.name}`;
+
+  if (chartInstance) { chartInstance.destroy(); chartInstance = null; }
+
+  const history = ex.weightHistory || [];
+  const labels = history.map((e, i) => typeof e === "object" && e.date ? e.date : `#${i+1}`);
+  const values = history.map(e => parseFloat(typeof e === "object" ? e.weight : e) || 0);
+
+  openModal("chartModal");
+
+  setTimeout(() => {
+    const ctx = document.getElementById("weightChart").getContext("2d");
+    chartInstance = new Chart(ctx, {
+      type: "line",
+      data: {
+        labels,
+        datasets: [{
+          label: "Peso (kg)",
+          data: values,
+          borderColor: "#2d6a4f",
+          backgroundColor: "rgba(45,106,79,0.08)",
+          pointBackgroundColor: "#2d6a4f",
+          pointRadius: 5,
+          tension: 0.35,
+          fill: true
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { beginAtZero: false, ticks: { font: { family: "'DM Mono'" } } },
+          x: { ticks: { font: { family: "'DM Mono'" } } }
+        }
+      }
+    });
+  }, 50);
+}
+
+document.getElementById("closeChartModal").addEventListener("click", () => {
+  closeModal("chartModal");
+  if (chartInstance) { chartInstance.destroy(); chartInstance = null; }
+});
+
+// ===================== INIT =====================
 renderExercises();
+updateTimerDisplay();
 </script>
 </body>
 </html>
