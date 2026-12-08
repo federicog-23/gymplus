@@ -2,8 +2,10 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Allenamento 🏋️‍♂️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1b4332">
+<meta name="description" content="Scheda di allenamento personale con serie, recuperi e progressione dei carichi.">
+<title>Allenamento 🏋️</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -13,32 +15,32 @@
 
 <style>
 :root {
-  --bg: #f5f4f0;
-  --card: #ffffff;
-  --border: #e8e5de;
-  --text: #1a1a1a;
-  --muted: #888580;
-  --accent: #2d6a4f;
-  --accent-light: #d8f3dc;
-  --accent-dark: #1b4332;
-  --danger: #c0392b;
-  --danger-light: #fde8e6;
-  --warn: #e67e22;
-  --warn-light: #fef0e6;
-  --info: #2980b9;
-  --info-light: #e8f4fd;
-  --section-bg: #eef7ff;
-  --section-border: #3498db;
-  --weight-color: #2980b9;
-  --reps-color: #e67e22;
-  --time-color: #8e44ad;
-  --header-from: #1a1a2e;
-  --header-to: #16213e;
-  --radius: 12px;
-  --radius-sm: 8px;
-  --shadow: 0 2px 8px rgba(0,0,0,0.06);
-  --shadow-md: 0 4px 16px rgba(0,0,0,0.10);
-  font-family: 'DM Sans', system-ui, sans-serif;
+ --bg: #f5f4f0;
+ --card: #ffffff;
+ --border: #e8e5de;
+ --text: #1a1a1a;
+ --muted: #888580;
+ --accent: #2d6a4f;
+ --accent-light: #d8f3dc;
+ --accent-dark: #1b4332;
+ --danger: #c0392b;
+ --danger-light: #fde8e6;
+ --warn: #e67e22;
+ --warn-light: #fef0e6;
+ --info: #2980b9;
+ --info-light: #e8f4fd;
+ --section-bg: #eef7ff;
+ --section-border: #3498db;
+ --weight-color: #2980b9;
+ --reps-color: #e67e22;
+ --time-color: #8e44ad;
+ --header-from: #1a1a2e;
+ --header-to: #16213e;
+ --radius: 12px;
+ --radius-sm: 8px;
+ --shadow: 0 2px 8px rgba(0,0,0,0.06);
+ --shadow-md: 0 4px 16px rgba(0,0,0,0.10);
+ font-family: 'DM Sans', system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -46,64 +48,64 @@ body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; 
 
 /* HEADER */
 header {
-  background: linear-gradient(135deg, var(--header-from), var(--header-to));
-  padding: 18px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+ background: linear-gradient(135deg, var(--header-from), var(--header-to));
+ padding: 18px 20px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ position: sticky;
+ top: 0;
+ z-index: 50;
+ box-shadow: 0 2px 12px rgba(0,0,0,0.2);
 }
 header h1 {
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: #fff;
-  letter-spacing: -0.02em;
+ margin: 0;
+ font-size: 1.25rem;
+ font-weight: 600;
+ color: #fff;
+ letter-spacing: -0.02em;
 }
 .header-actions { display: flex; gap: 8px; }
 .icon-btn {
-  width: 36px; height: 36px;
-  border-radius: var(--radius-sm);
-  border: 1px solid rgba(255,255,255,0.15);
-  background: rgba(255,255,255,0.08);
-  color: #fff;
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer;
-  transition: background 0.2s;
-  font-size: 15px;
+ width: 36px; height: 36px;
+ border-radius: var(--radius-sm);
+ border: 1px solid rgba(255,255,255,0.15);
+ background: rgba(255,255,255,0.08);
+ color: #fff;
+ display: flex; align-items: center; justify-content: center;
+ cursor: pointer;
+ transition: background 0.2s;
+ font-size: 15px;
 }
 .icon-btn:hover { background: rgba(255,255,255,0.18); }
 
 /* DAY TABS */
 .day-tabs {
-  background: var(--card);
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
+ background: var(--card);
+ border-bottom: 1px solid var(--border);
+ display: flex;
+ overflow-x: auto;
+ scrollbar-width: none;
+ -webkit-overflow-scrolling: touch;
 }
 .day-tabs::-webkit-scrollbar { display: none; }
 .day-tab {
-  flex: 0 0 auto;
-  padding: 12px 18px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--muted);
-  cursor: pointer;
-  border-bottom: 2px solid transparent;
-  white-space: nowrap;
-  transition: all 0.2s;
-  user-select: none;
+ flex: 0 0 auto;
+ padding: 12px 18px;
+ font-size: 13px;
+ font-weight: 500;
+ color: var(--muted);
+ cursor: pointer;
+ border-bottom: 2px solid transparent;
+ white-space: nowrap;
+ transition: all 0.2s;
+ user-select: none;
 }
 .day-tab:hover { color: var(--text); }
 .day-tab.active {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
-  font-weight: 600;
+ color: var(--accent);
+ border-bottom-color: var(--accent);
+ font-weight: 600;
 }
 
 /* CONTAINER */
@@ -111,51 +113,51 @@ header h1 {
 
 /* TOOLBAR */
 .toolbar {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 16px;
-  flex-wrap: wrap;
+ display: flex;
+ gap: 8px;
+ margin-bottom: 16px;
+ flex-wrap: wrap;
 }
 .btn {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 9px 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid transparent;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.15s;
-  white-space: nowrap;
+ display: inline-flex; align-items: center; gap: 6px;
+ padding: 9px 14px;
+ border-radius: var(--radius-sm);
+ border: 1px solid transparent;
+ font-family: inherit;
+ font-size: 13px;
+ font-weight: 500;
+ cursor: pointer;
+ transition: all 0.15s;
+ white-space: nowrap;
 }
 .btn-primary {
-  background: var(--accent);
-  color: #fff;
-  border-color: var(--accent-dark);
+ background: var(--accent);
+ color: #fff;
+ border-color: var(--accent-dark);
 }
 .btn-primary:hover { background: var(--accent-dark); }
 .btn-secondary {
-  background: var(--card);
-  color: var(--text);
-  border-color: var(--border);
+ background: var(--card);
+ color: var(--text);
+ border-color: var(--border);
 }
 .btn-secondary:hover { background: var(--bg); }
 .btn-danger {
-  background: var(--danger-light);
-  color: var(--danger);
-  border-color: #f5c6c2;
+ background: var(--danger-light);
+ color: var(--danger);
+ border-color: #f5c6c2;
 }
 .btn-danger:hover { background: #fbd5d2; }
 .btn-warn {
-  background: var(--warn-light);
-  color: var(--warn);
-  border-color: #fddbb8;
+ background: var(--warn-light);
+ color: var(--warn);
+ border-color: #fddbb8;
 }
 .btn-warn:hover { background: #fde8cc; }
 .btn-info {
-  background: var(--info-light);
-  color: var(--info);
-  border-color: #bdd9f0;
+ background: var(--info-light);
+ color: var(--info);
+ border-color: #bdd9f0;
 }
 .btn-info:hover { background: #d4e9f9; }
 .btn-sm { padding: 6px 10px; font-size: 12px; }
@@ -163,146 +165,146 @@ header h1 {
 
 /* CARDS */
 .card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 14px 16px;
-  margin-bottom: 10px;
-  box-shadow: var(--shadow);
-  transition: box-shadow 0.2s, transform 0.15s;
-  position: relative;
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-radius: var(--radius);
+ padding: 14px 16px;
+ margin-bottom: 10px;
+ box-shadow: var(--shadow);
+ transition: box-shadow 0.2s, transform 0.15s;
+ position: relative;
 }
 .card:hover { box-shadow: var(--shadow-md); }
 
 /* SECTION CARD */
 .section-card {
-  background: var(--section-bg);
-  border-left: 4px solid var(--section-border);
-  border-radius: 0 var(--radius) var(--radius) 0;
-  padding: 12px 14px;
-  margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+ background: var(--section-bg);
+ border-left: 4px solid var(--section-border);
+ border-radius: 0 var(--radius) var(--radius) 0;
+ padding: 12px 14px;
+ margin-bottom: 10px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 10px;
 }
 .section-card strong {
-  font-size: 0.95rem;
-  color: #1a4a6e;
-  display: flex; align-items: center; gap: 6px;
+ font-size: 0.95rem;
+ color: #1a4a6e;
+ display: flex; align-items: center; gap: 6px;
 }
 .section-actions { display: flex; gap: 5px; flex-shrink: 0; }
 
 /* EXERCISE CARD */
 .exercise-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+ display: flex;
+ flex-direction: column;
+ gap: 8px;
 }
 .exercise-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
+ display: flex;
+ align-items: flex-start;
+ justify-content: space-between;
+ gap: 10px;
 }
 .exercise-name {
-  font-weight: 600;
-  font-size: 0.95rem;
-  color: var(--text);
-  flex: 1;
+ font-weight: 600;
+ font-size: 0.95rem;
+ color: var(--text);
+ flex: 1;
 }
 .exercise-actions { display: flex; gap: 5px; flex-shrink: 0; }
 
 .exercise-meta { display: flex; flex-wrap: wrap; gap: 6px; }
 .meta-chip {
-  display: inline-flex; align-items: center; gap: 4px;
-  font-size: 12px; font-weight: 500;
-  padding: 3px 9px;
-  border-radius: 20px;
+ display: inline-flex; align-items: center; gap: 4px;
+ font-size: 12px; font-weight: 500;
+ padding: 3px 9px;
+ border-radius: 20px;
 }
 .chip-weight { background: var(--info-light); color: var(--weight-color); }
-.chip-reps   { background: var(--warn-light);  color: var(--warn); }
-.chip-time   { background: #f3e8ff; color: #7c3aed; }
+.chip-reps { background: var(--warn-light); color: var(--warn); }
+.chip-time { background: #f3e8ff; color: #7c3aed; }
 
 .note-box {
-  font-size: 12px;
-  color: var(--muted);
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 7px 10px;
-  white-space: pre-wrap;
-  word-break: break-word;
-  font-family: 'DM Mono', monospace;
+ font-size: 12px;
+ color: var(--muted);
+ background: var(--bg);
+ border: 1px solid var(--border);
+ border-radius: var(--radius-sm);
+ padding: 7px 10px;
+ white-space: pre-wrap;
+ word-break: break-word;
+ font-family: 'DM Mono', monospace;
 }
 
 /* SERIE CHECKBOXES */
 .series-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ flex-wrap: wrap;
 }
 .series-label {
-  font-size: 11px;
-  color: var(--muted);
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+ font-size: 11px;
+ color: var(--muted);
+ font-weight: 500;
+ text-transform: uppercase;
+ letter-spacing: 0.05em;
 }
 .serie-check {
-  width: 28px; height: 28px;
-  border-radius: 6px;
-  border: 2px solid var(--border);
-  background: var(--bg);
-  cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 13px;
-  color: transparent;
-  transition: all 0.15s;
-  user-select: none;
+ width: 28px; height: 28px;
+ border-radius: 6px;
+ border: 2px solid var(--border);
+ background: var(--bg);
+ cursor: pointer;
+ display: flex; align-items: center; justify-content: center;
+ font-size: 13px;
+ color: transparent;
+ transition: all 0.15s;
+ user-select: none;
 }
 .serie-check.done {
-  background: var(--accent);
-  border-color: var(--accent-dark);
-  color: #fff;
+ background: var(--accent);
+ border-color: var(--accent-dark);
+ color: #fff;
 }
 .rest-btn {
-  margin-left: auto;
-  font-size: 11px;
-  padding: 4px 8px;
-  border-radius: 6px;
-  background: #f3e8ff;
-  color: #7c3aed;
-  border: 1px solid #ddd0f8;
-  cursor: pointer;
-  font-weight: 500;
-  display: flex; align-items: center; gap: 4px;
-  transition: background 0.15s;
+ margin-left: auto;
+ font-size: 11px;
+ padding: 4px 8px;
+ border-radius: 6px;
+ background: #f3e8ff;
+ color: #7c3aed;
+ border: 1px solid #ddd0f8;
+ cursor: pointer;
+ font-weight: 500;
+ display: flex; align-items: center; gap: 4px;
+ transition: background 0.15s;
 }
 .rest-btn:hover { background: #e9d5ff; }
 
 /* WEIGHT HISTORY */
 .weight-history-row {
-  font-size: 11px;
-  color: var(--muted);
-  font-family: 'DM Mono', monospace;
-  display: flex; align-items: center; gap: 4px;
-  flex-wrap: wrap;
+ font-size: 11px;
+ color: var(--muted);
+ font-family: 'DM Mono', monospace;
+ display: flex; align-items: center; gap: 4px;
+ flex-wrap: wrap;
 }
 .weight-entry {
-  display: inline-flex; align-items: center; gap: 3px;
+ display: inline-flex; align-items: center; gap: 3px;
 }
 .weight-entry.current { color: var(--weight-color); font-weight: 600; }
 .weight-arrow { color: var(--border); }
 
 /* DRAG HANDLE */
 .drag-handle {
-  cursor: grab;
-  color: #ccc;
-  padding: 2px 4px;
-  font-size: 14px;
-  align-self: center;
+ cursor: grab;
+ color: #ccc;
+ padding: 2px 4px;
+ font-size: 14px;
+ align-self: center;
 }
 .drag-handle:active { cursor: grabbing; }
 .sortable-ghost { opacity: 0.4; }
@@ -310,55 +312,55 @@ header h1 {
 
 /* MODAL */
 .modal-overlay {
-  position: fixed; inset: 0;
-  background: rgba(0,0,0,0.4);
-  display: flex; align-items: center; justify-content: center;
-  z-index: 200;
-  padding: 16px;
-  opacity: 0; pointer-events: none;
-  transition: opacity 0.2s;
+ position: fixed; inset: 0;
+ background: rgba(0,0,0,0.4);
+ display: flex; align-items: center; justify-content: center;
+ z-index: 200;
+ padding: 16px;
+ opacity: 0; pointer-events: none;
+ transition: opacity 0.2s;
 }
 .modal-overlay.open { opacity: 1; pointer-events: all; }
 .modal-box {
-  background: var(--card);
-  border-radius: var(--radius);
-  padding: 24px;
-  width: 100%;
-  max-width: 420px;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
-  max-height: 90vh;
-  overflow-y: auto;
-  transform: translateY(10px);
-  transition: transform 0.2s;
+ background: var(--card);
+ border-radius: var(--radius);
+ padding: 24px;
+ width: 100%;
+ max-width: 420px;
+ box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+ max-height: 90vh;
+ overflow-y: auto;
+ transform: translateY(10px);
+ transition: transform 0.2s;
 }
 .modal-overlay.open .modal-box { transform: translateY(0); }
 .modal-title {
-  font-size: 1.05rem;
-  font-weight: 600;
-  margin: 0 0 18px;
-  color: var(--text);
+ font-size: 1.05rem;
+ font-weight: 600;
+ margin: 0 0 18px;
+ color: var(--text);
 }
 .form-group { margin-bottom: 14px; }
 .form-label {
-  display: block;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 5px;
+ display: block;
+ font-size: 12px;
+ font-weight: 500;
+ color: var(--muted);
+ text-transform: uppercase;
+ letter-spacing: 0.05em;
+ margin-bottom: 5px;
 }
 .form-input, .form-textarea {
-  width: 100%;
-  padding: 9px 12px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  font-family: inherit;
-  font-size: 14px;
-  color: var(--text);
-  background: var(--bg);
-  transition: border-color 0.15s;
-  outline: none;
+ width: 100%;
+ padding: 9px 12px;
+ border: 1px solid var(--border);
+ border-radius: var(--radius-sm);
+ font-family: inherit;
+ font-size: 14px;
+ color: var(--text);
+ background: var(--bg);
+ transition: border-color 0.15s;
+ outline: none;
 }
 .form-input:focus, .form-textarea:focus { border-color: var(--accent); background: #fff; }
 .form-textarea { resize: vertical; min-height: 70px; }
@@ -366,15 +368,15 @@ header h1 {
 
 /* CONFIRM MODAL */
 .confirm-box {
-  background: var(--card);
-  border-radius: var(--radius);
-  padding: 24px;
-  width: 100%;
-  max-width: 340px;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
-  text-align: center;
-  transform: translateY(10px);
-  transition: transform 0.2s;
+ background: var(--card);
+ border-radius: var(--radius);
+ padding: 24px;
+ width: 100%;
+ max-width: 340px;
+ box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+ text-align: center;
+ transform: translateY(10px);
+ transition: transform 0.2s;
 }
 .modal-overlay.open .confirm-box { transform: translateY(0); }
 .confirm-icon { font-size: 2rem; margin-bottom: 10px; }
@@ -383,13 +385,13 @@ header h1 {
 
 /* TIMER */
 .timer-display {
-  font-size: 3rem;
-  font-weight: 600;
-  font-family: 'DM Mono', monospace;
-  color: var(--accent);
-  text-align: center;
-  margin: 16px 0;
-  letter-spacing: -0.02em;
+ font-size: 3rem;
+ font-weight: 600;
+ font-family: 'DM Mono', monospace;
+ color: var(--accent);
+ text-align: center;
+ margin: 16px 0;
+ letter-spacing: -0.02em;
 }
 .timer-display.urgent { color: var(--danger); animation: pulse 0.8s infinite; }
 @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.5;} }
@@ -406,844 +408,1340 @@ header h1 {
 
 /* TOAST */
 .toast {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%) translateY(20px);
-  background: #1a1a1a;
-  color: #fff;
-  padding: 11px 20px;
-  border-radius: 40px;
-  font-size: 13px;
-  font-weight: 500;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
-  opacity: 0;
-  pointer-events: none;
-  transition: all 0.3s;
-  z-index: 999;
-  white-space: nowrap;
-  display: flex; align-items: center; gap: 7px;
+ position: fixed;
+ bottom: 24px;
+ left: 50%;
+ transform: translateX(-50%) translateY(20px);
+ background: #1a1a1a;
+ color: #fff;
+ padding: 11px 20px;
+ border-radius: 40px;
+ font-size: 13px;
+ font-weight: 500;
+ box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+ opacity: 0;
+ pointer-events: none;
+ transition: all 0.3s;
+ z-index: 999;
+ white-space: nowrap;
+ display: flex; align-items: center; gap: 7px;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 /* EMPTY STATE */
 .empty-state {
-  text-align: center;
-  padding: 50px 20px;
-  color: var(--muted);
+ text-align: center;
+ padding: 50px 20px;
+ color: var(--muted);
 }
 .empty-state i { font-size: 2.5rem; margin-bottom: 12px; opacity: 0.4; display: block; }
 .empty-state p { font-size: 14px; margin: 0; }
 
 /* COLOR PICKER */
 .color-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
-  margin: 12px 0;
+ display: grid;
+ grid-template-columns: repeat(5, 1fr);
+ gap: 10px;
+ margin: 12px 0;
 }
 .color-swatch {
-  height: 36px;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  border: 3px solid transparent;
-  transition: transform 0.15s, border-color 0.15s;
+ height: 36px;
+ border-radius: var(--radius-sm);
+ cursor: pointer;
+ border: 3px solid transparent;
+ transition: transform 0.15s, border-color 0.15s;
 }
 .color-swatch:hover { transform: scale(1.08); }
 .color-swatch.selected { border-color: #fff; box-shadow: 0 0 0 2px var(--text); }
 
 /* PROGRESS BAR */
 .day-progress {
-  height: 3px;
-  background: var(--border);
-  border-radius: 2px;
-  margin-bottom: 14px;
-  overflow: hidden;
+ height: 3px;
+ background: var(--border);
+ border-radius: 2px;
+ margin-bottom: 14px;
+ overflow: hidden;
 }
 .day-progress-fill {
-  height: 100%;
-  background: var(--accent);
-  border-radius: 2px;
-  transition: width 0.4s ease;
+ height: 100%;
+ background: var(--accent);
+ border-radius: 2px;
+ transition: width 0.4s ease;
 }
 
 /* RESPONSIVE */
 @media (max-width: 500px) {
-  .timer-display { font-size: 2.2rem; }
-  .toolbar { flex-direction: row; }
-  .btn { flex: 1; justify-content: center; }
+ .timer-display { font-size: 2.2rem; }
+ .toolbar { flex-direction: row; }
+ .btn { flex: 1; justify-content: center; }
 }
+
+/* ===================== MIGLIORAMENTI V3 ===================== */
+html { scroll-behavior: smooth; color-scheme: light; }
+body {
+  background:
+    radial-gradient(circle at 15% -10%, rgba(45, 106, 79, 0.10), transparent 28rem),
+    var(--bg);
+  -webkit-tap-highlight-color: transparent;
+}
+body.modal-open { overflow: hidden; }
+button, input, textarea { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid rgba(45, 106, 79, 0.28);
+  outline-offset: 2px;
+}
+button:disabled { opacity: 0.35; cursor: not-allowed; }
+
+header { padding-top: max(14px, env(safe-area-inset-top)); }
+.header-brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.header-brand-mark {
+  width: 34px; height: 34px; display: grid; place-items: center;
+  border-radius: 10px; background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.16); flex: 0 0 auto;
+}
+.header-brand-copy { min-width: 0; }
+.header-brand-copy h1 { line-height: 1.05; }
+.header-brand-copy small { display: block; color: rgba(255,255,255,0.68); font-size: 10px; margin-top: 3px; }
+.icon-btn { appearance: none; padding: 0; }
+.icon-btn:active { transform: scale(0.94); }
+
+.day-tabs { position: sticky; top: 70px; z-index: 40; padding-inline: max(4px, env(safe-area-inset-left)); }
+.day-tab {
+  appearance: none; background: transparent; border: 0; border-bottom: 2px solid transparent;
+  font-family: inherit;
+}
+
+.container { padding-bottom: max(92px, calc(72px + env(safe-area-inset-bottom))); }
+.day-overview { display: flex; justify-content: space-between; align-items: end; margin: 2px 2px 10px; gap: 12px; }
+.day-overview h2 { font-size: 1.2rem; margin: 0; letter-spacing: -0.02em; }
+#progressLabel { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.day-progress { height: 5px; margin-bottom: 16px; }
+
+.toolbar {
+  position: sticky; top: 113px; z-index: 35;
+  padding: 8px; margin-inline: -4px;
+  border: 1px solid rgba(232,229,222,0.9);
+  border-radius: 12px;
+  background: rgba(245,244,240,0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.btn { min-height: 38px; }
+.btn:active { transform: translateY(1px); }
+.btn.active { background: var(--accent-light); color: var(--accent-dark); border-color: #a7d8b6; }
+#undoBtn[hidden] { display: none; }
+.reorder-hint {
+  background: var(--accent-light); color: var(--accent-dark); border: 1px solid #b7dfc3;
+  border-radius: var(--radius-sm); padding: 9px 12px; margin: -6px 0 12px;
+  font-size: 12px; line-height: 1.45;
+}
+
+.card, .section-card { scroll-margin-top: 170px; }
+.card { overflow: clip; }
+.card::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 3px;
+  background: transparent; transition: background 0.2s;
+}
+.card:hover::before { background: var(--accent); }
+.item-leading { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
+.exercise-title-wrap { align-items: flex-start; }
+.exercise-name { line-height: 1.35; overflow-wrap: anywhere; }
+.standard-actions { flex-wrap: wrap; justify-content: flex-end; }
+
+.drag-handle {
+  appearance: none; border: 0; background: transparent; color: #aaa6a0;
+  width: 30px; min-width: 30px; height: 34px; border-radius: 7px; padding: 0;
+  display: grid; place-items: center; cursor: grab; touch-action: none;
+}
+.drag-handle:hover { background: var(--bg); color: var(--accent); }
+.drag-handle:active { cursor: grabbing; }
+.sortable-ghost { opacity: 0.25; }
+.sortable-chosen { box-shadow: 0 14px 32px rgba(0,0,0,0.16) !important; transform: scale(1.012); }
+.sortable-drag { opacity: 0.98; }
+
+.quick-move-controls { display: none; gap: 5px; margin-left: auto; }
+.reorder-mode .standard-actions { display: none; }
+.reorder-mode .quick-move-controls { display: flex; }
+.reorder-mode .sortable-item { border-color: #a7d8b6; box-shadow: 0 0 0 2px rgba(45,106,79,0.06); }
+.reorder-mode .drag-handle { color: var(--accent); background: var(--accent-light); }
+
+.serie-check {
+  appearance: none; min-width: 32px; width: 32px; height: 32px;
+  color: var(--muted); font: 600 12px/1 'DM Mono', monospace;
+}
+.serie-check:active { transform: scale(0.92); }
+.note-box { display: flex; align-items: flex-start; gap: 6px; }
+.note-box span { min-width: 0; }
+.weight-history-row small { font-size: 10px; font-weight: 400; }
+.rest-btn { min-height: 32px; }
+
+.modal-overlay { overscroll-behavior: contain; }
+.modal-box, .confirm-box { border: 1px solid rgba(255,255,255,0.6); }
+.modal-title { padding-right: 28px; }
+.data-note {
+  font-size: 12px; line-height: 1.45; color: var(--muted); margin: 14px 0 0;
+  padding: 10px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm);
+}
+.chart-fallback { color: var(--muted); text-align: center; padding: 70px 20px; font-size: 13px; }
+.color-swatch { appearance: none; width: 100%; }
+.toast { max-width: calc(100vw - 24px); white-space: normal; text-align: center; bottom: max(24px, calc(12px + env(safe-area-inset-bottom))); }
+.empty-state .btn { margin-top: 18px; }
+
+@media (max-width: 560px) {
+  header { padding-inline: 14px; }
+  .header-brand-copy small { display: none; }
+  .day-tabs { top: 66px; }
+  .container { padding-inline: 10px; }
+  .toolbar { top: 109px; gap: 6px; }
+  .toolbar .btn { flex: 1 1 calc(50% - 6px); padding-inline: 10px; }
+  .exercise-header { align-items: flex-start; }
+  .exercise-actions .btn, .section-actions .btn { width: 34px; min-height: 34px; }
+  .quick-move-controls { width: 100%; justify-content: flex-end; }
+  .reorder-mode .exercise-header, .reorder-mode .section-card { flex-wrap: wrap; }
+  .reorder-mode .quick-move-controls .btn { width: 42px; min-height: 40px; }
+  .series-row { gap: 7px; }
+  .rest-btn { margin-left: 0; }
+  .modal-overlay { align-items: flex-end; padding: 0; }
+  .modal-box, .confirm-box {
+    max-width: none; max-height: min(92vh, 760px); border-radius: 20px 20px 0 0;
+    padding: 22px 18px max(22px, env(safe-area-inset-bottom));
+  }
+  .confirm-box { text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
 </style>
 </head>
 <body>
 
 <header id="appHeader">
-  <h1>🏋️‍♂️ Allenamento</h1>
-  <div class="header-actions">
-    <div class="icon-btn" id="colorBtn" title="Tema"><i class="fa fa-palette"></i></div>
-    <div class="icon-btn" id="timerBtn" title="Timer"><i class="fa fa-clock"></i></div>
-    <div class="icon-btn" id="dataBtn" title="Dati"><i class="fa fa-database"></i></div>
+ <div class="header-brand">
+  <div class="header-brand-mark" aria-hidden="true">🏋️</div>
+  <div class="header-brand-copy">
+   <h1>Allenamento</h1>
+   <small>La tua scheda, sempre pronta</small>
   </div>
+ </div>
+ <div class="header-actions">
+  <button type="button" class="icon-btn" id="colorBtn" title="Tema" aria-label="Scegli tema"><i class="fa fa-palette" aria-hidden="true"></i></button>
+  <button type="button" class="icon-btn" id="timerBtn" title="Timer" aria-label="Apri timer"><i class="fa fa-clock" aria-hidden="true"></i></button>
+  <button type="button" class="icon-btn" id="dataBtn" title="Dati e backup" aria-label="Gestisci dati e backup"><i class="fa fa-database" aria-hidden="true"></i></button>
+ </div>
 </header>
 
-<div class="day-tabs" id="dayTabs"></div>
+<div class="day-tabs" id="dayTabs" role="tablist" aria-label="Giorni della settimana"></div>
 
-<div class="container">
-  <div class="toolbar">
-    <button class="btn btn-primary" id="addExerciseBtn"><i class="fa fa-plus"></i> Esercizio</button>
-    <button class="btn btn-secondary" id="addSectionBtn"><i class="fa fa-layer-group"></i> Sezione</button>
-  </div>
-
-  <div class="day-progress"><div class="day-progress-fill" id="progressFill"></div></div>
-
-  <div id="exerciseContainer"></div>
-</div>
+<main class="container">
+ <div class="day-overview">
+  <h2 id="dayHeading">Oggi</h2>
+  <span id="progressLabel" aria-live="polite">Nessuna serie</span>
+ </div>
+ <div class="toolbar" aria-label="Azioni scheda">
+  <button type="button" class="btn btn-primary" id="addExerciseBtn"><i class="fa fa-plus" aria-hidden="true"></i> Esercizio</button>
+  <button type="button" class="btn btn-secondary" id="addSectionBtn"><i class="fa fa-layer-group" aria-hidden="true"></i> Sezione</button>
+  <button type="button" class="btn btn-secondary" id="reorderBtn" aria-pressed="false"><i class="fa fa-arrow-down-up-across-line" aria-hidden="true"></i> <span id="reorderBtnLabel">Riordina</span></button>
+  <button type="button" class="btn btn-secondary" id="undoBtn" hidden><i class="fa fa-rotate-left" aria-hidden="true"></i> Annulla</button>
+ </div>
+ <div class="reorder-hint" id="reorderHint" hidden><strong>Riordino rapido:</strong> usa ↑/↓, porta subito in cima/fondo con ⇈/⇊ oppure trascina la maniglia.</div>
+ <div class="day-progress" role="progressbar" aria-label="Completamento allenamento" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="day-progress-fill" id="progressFill"></div></div>
+ <div id="exerciseContainer" aria-live="polite"></div>
+</main>
 
 <!-- ===================== MODAL: ESERCIZIO ===================== -->
-<div class="modal-overlay" id="exerciseModal">
-  <div class="modal-box">
-    <p class="modal-title" id="exerciseModalTitle">Aggiungi esercizio</p>
-    <div class="form-group">
-      <label class="form-label">Nome esercizio</label>
-      <input class="form-input" id="fName" type="text" placeholder="Es. Panca piana">
-    </div>
-    <div class="form-group">
-      <label class="form-label">Peso (kg)</label>
-      <input class="form-input" id="fWeight" type="text" placeholder="Es. 80">
-    </div>
-    <div class="form-group">
-      <label class="form-label">Serie × Ripetizioni</label>
-      <input class="form-input" id="fReps" type="text" placeholder="Es. 4×8">
-    </div>
-    <div class="form-group">
-      <label class="form-label">Recupero / Tempo</label>
-      <input class="form-input" id="fCardio" type="text" placeholder="Es. 90s">
-    </div>
-    <div class="form-group">
-      <label class="form-label">Note</label>
-      <textarea class="form-textarea" id="fNotes" placeholder="Indicazioni tecniche, varianti..."></textarea>
-    </div>
-    <div class="modal-actions">
-      <button class="btn btn-secondary" id="closeExerciseModal">Annulla</button>
-      <button class="btn btn-primary" id="saveExerciseBtn">Salva</button>
-    </div>
-  </div>
+<div class="modal-overlay" id="exerciseModal" role="dialog" aria-modal="true" aria-labelledby="exerciseModalTitle">
+ <div class="modal-box">
+ <p class="modal-title" id="exerciseModalTitle">Aggiungi esercizio</p>
+ <div class="form-group">
+ <label class="form-label">Nome esercizio</label>
+ <input class="form-input" id="fName" type="text" autocomplete="off" placeholder="Es. Panca piana">
+ </div>
+ <div class="form-group">
+ <label class="form-label">Peso (kg)</label>
+ <input class="form-input" id="fWeight" type="text" inputmode="decimal" autocomplete="off" placeholder="Es. 80">
+ </div>
+ <div class="form-group">
+ <label class="form-label">Serie × Ripetizioni</label>
+ <input class="form-input" id="fReps" type="text" inputmode="text" autocomplete="off" placeholder="Es. 4×8">
+ </div>
+ <div class="form-group">
+ <label class="form-label">Recupero / Tempo</label>
+ <input class="form-input" id="fCardio" type="text" inputmode="text" autocomplete="off" placeholder="Es. 90s">
+ </div>
+ <div class="form-group">
+ <label class="form-label">Note</label>
+ <textarea class="form-textarea" id="fNotes" placeholder="Indicazioni tecniche, varianti..."></textarea>
+ </div>
+ <div class="modal-actions">
+ <button type="button" class="btn btn-secondary" id="closeExerciseModal">Annulla</button>
+ <button type="button" class="btn btn-primary" id="saveExerciseBtn">Salva</button>
+ </div>
+ </div>
 </div>
 
 <!-- ===================== MODAL: SEZIONE ===================== -->
-<div class="modal-overlay" id="sectionModal">
-  <div class="modal-box">
-    <p class="modal-title" id="sectionModalTitle">Crea sezione</p>
-    <div class="form-group">
-      <label class="form-label">Nome sezione</label>
-      <input class="form-input" id="fSectionName" type="text" placeholder="Es. Petto, Schiena, Gambe...">
-    </div>
-    <div class="modal-actions">
-      <button class="btn btn-secondary" id="closeSectionModal">Annulla</button>
-      <button class="btn btn-primary" id="saveSectionBtn">Salva</button>
-    </div>
-  </div>
+<div class="modal-overlay" id="sectionModal" role="dialog" aria-modal="true" aria-labelledby="sectionModalTitle">
+ <div class="modal-box">
+ <p class="modal-title" id="sectionModalTitle">Crea sezione</p>
+ <div class="form-group">
+ <label class="form-label">Nome sezione</label>
+ <input class="form-input" id="fSectionName" type="text" autocomplete="off" placeholder="Es. Petto, Schiena, Gambe...">
+ </div>
+ <div class="modal-actions">
+ <button type="button" class="btn btn-secondary" id="closeSectionModal">Annulla</button>
+ <button type="button" class="btn btn-primary" id="saveSectionBtn">Salva</button>
+ </div>
+ </div>
 </div>
 
 <!-- ===================== MODAL: CONFERMA ELIMINA ===================== -->
-<div class="modal-overlay" id="confirmModal">
-  <div class="confirm-box">
-    <div class="confirm-icon">🗑️</div>
-    <p class="confirm-msg" id="confirmMsg">Vuoi eliminare questo elemento?</p>
-    <div class="confirm-actions">
-      <button class="btn btn-secondary" id="confirmCancel">Annulla</button>
-      <button class="btn btn-danger" id="confirmOk">Elimina</button>
-    </div>
-  </div>
+<div class="modal-overlay" id="confirmModal" role="alertdialog" aria-modal="true" aria-labelledby="confirmMsg">
+ <div class="confirm-box">
+ <div class="confirm-icon">🗑️</div>
+ <p class="confirm-msg" id="confirmMsg">Vuoi eliminare questo elemento?</p>
+ <div class="confirm-actions">
+ <button type="button" class="btn btn-secondary" id="confirmCancel">Annulla</button>
+ <button type="button" class="btn btn-danger" id="confirmOk">Elimina</button>
+ </div>
+ </div>
 </div>
 
 <!-- ===================== MODAL: TIMER ===================== -->
-<div class="modal-overlay" id="timerModal">
-  <div class="modal-box">
-    <p class="modal-title">⏱ Timer recupero</p>
-    <div class="timer-display" id="timerDisplay">00:00</div>
-    <div class="quick-timers">
-      <button class="btn btn-secondary btn-sm quickTimer" data-ms="30000">30s</button>
-      <button class="btn btn-secondary btn-sm quickTimer" data-ms="60000">1 min</button>
-      <button class="btn btn-secondary btn-sm quickTimer" data-ms="90000">1:30</button>
-      <button class="btn btn-secondary btn-sm quickTimer" data-ms="120000">2 min</button>
-      <button class="btn btn-secondary btn-sm quickTimer" data-ms="180000">3 min</button>
-    </div>
-    <div class="timer-inputs">
-      <input class="form-input" type="number" id="timerMin" placeholder="Min" min="0">
-      <input class="form-input" type="number" id="timerSec" placeholder="Sec" min="0">
-    </div>
-    <div class="timer-btn-row">
-      <button class="btn btn-primary" id="startTimer">Avvia</button>
-      <button class="btn btn-secondary" id="stopTimer">Pausa</button>
-      <button class="btn btn-warn" id="resetTimer">Reset</button>
-      <button class="btn btn-secondary" id="closeTimerModal" style="margin-left:auto">Chiudi</button>
-    </div>
-  </div>
+<div class="modal-overlay" id="timerModal" role="dialog" aria-modal="true" aria-label="Timer recupero">
+ <div class="modal-box">
+ <p class="modal-title">⏱ Timer recupero</p>
+ <div class="timer-display" id="timerDisplay">00:00</div>
+ <div class="quick-timers">
+ <button type="button" class="btn btn-secondary btn-sm quickTimer" data-ms="30000">30s</button>
+ <button type="button" class="btn btn-secondary btn-sm quickTimer" data-ms="60000">1 min</button>
+ <button type="button" class="btn btn-secondary btn-sm quickTimer" data-ms="90000">1:30</button>
+ <button type="button" class="btn btn-secondary btn-sm quickTimer" data-ms="120000">2 min</button>
+ <button type="button" class="btn btn-secondary btn-sm quickTimer" data-ms="180000">3 min</button>
+ </div>
+ <div class="timer-inputs">
+ <input class="form-input" type="number" id="timerMin" placeholder="Min" min="0">
+ <input class="form-input" type="number" id="timerSec" placeholder="Sec" min="0">
+ </div>
+ <div class="timer-btn-row">
+ <button type="button" class="btn btn-primary" id="startTimer">Avvia</button>
+ <button type="button" class="btn btn-secondary" id="stopTimer">Pausa</button>
+ <button type="button" class="btn btn-warn" id="resetTimer">Reset</button>
+ <button type="button" class="btn btn-secondary" id="closeTimerModal" style="margin-left:auto">Chiudi</button>
+ </div>
+ </div>
 </div>
 
 <!-- ===================== MODAL: COLORE ===================== -->
-<div class="modal-overlay" id="colorModal">
-  <div class="modal-box">
-    <p class="modal-title">Tema app</p>
-    <p style="font-size:13px;color:var(--muted);margin:0 0 10px">Scegli il colore dell'header</p>
-    <div class="color-grid" id="colorGrid"></div>
-    <div class="modal-actions">
-      <button class="btn btn-secondary" id="closeColorModal">Chiudi</button>
-    </div>
-  </div>
+<div class="modal-overlay" id="colorModal" role="dialog" aria-modal="true" aria-label="Tema app">
+ <div class="modal-box">
+ <p class="modal-title">Tema app</p>
+ <p style="font-size:13px;color:var(--muted);margin:0 0 10px">Scegli il colore dell'header</p>
+ <div class="color-grid" id="colorGrid"></div>
+ <div class="modal-actions">
+ <button type="button" class="btn btn-secondary" id="closeColorModal">Chiudi</button>
+ </div>
+ </div>
 </div>
 
 <!-- ===================== MODAL: DATI ===================== -->
-<div class="modal-overlay" id="dataModal">
-  <div class="modal-box">
-    <p class="modal-title">💾 Gestione dati</p>
-    <p style="font-size:13px;color:var(--muted);margin:0 0 14px">Esporta o importa tutti i tuoi allenamenti in formato JSON. Utile come backup o per trasferire i dati su un altro dispositivo.</p>
-    <div class="data-section">
-      <button class="btn btn-primary" id="exportBtn"><i class="fa fa-download"></i> Esporta JSON</button>
-      <label class="btn btn-secondary" style="cursor:pointer">
-        <i class="fa fa-upload"></i> Importa JSON
-        <input type="file" id="importFile" accept=".json" style="display:none">
-      </label>
-    </div>
-    <div class="modal-actions">
-      <button class="btn btn-secondary" id="closeDataModal">Chiudi</button>
-    </div>
-  </div>
+<div class="modal-overlay" id="dataModal" role="dialog" aria-modal="true" aria-label="Gestione dati">
+ <div class="modal-box">
+ <p class="modal-title">💾 Gestione dati</p>
+ <p style="font-size:13px;color:var(--muted);margin:0 0 14px">Esporta o importa tutti i tuoi allenamenti in formato JSON. Utile come backup o per trasferire i dati su un altro dispositivo.</p>
+ <div class="data-section">
+ <button type="button" class="btn btn-primary" id="exportBtn"><i class="fa fa-download" aria-hidden="true"></i> Esporta JSON</button>
+ <label class="btn btn-secondary" style="cursor:pointer">
+  <i class="fa fa-upload" aria-hidden="true"></i> Importa JSON
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+ </label>
+ <button type="button" class="btn btn-info" id="restoreRecoveryBtn" hidden><i class="fa fa-life-ring" aria-hidden="true"></i> Ripristina copia</button>
+ </div>
+ <p class="data-note" id="recoveryStatus">I dati restano nel browser di questo dispositivo. Prima di cambiare dominio o cancellare i dati del browser, esporta un backup.</p>
+ <div class="modal-actions">
+ <button type="button" class="btn btn-secondary" id="closeDataModal">Chiudi</button>
+ </div>
+ </div>
 </div>
 
 <!-- ===================== MODAL: GRAFICO ===================== -->
-<div class="modal-overlay" id="chartModal">
-  <div class="modal-box">
-    <p class="modal-title" id="chartModalTitle">Progressione pesi</p>
-    <div class="chart-container">
-      <canvas id="weightChart"></canvas>
-    </div>
-    <div class="modal-actions">
-      <button class="btn btn-secondary" id="closeChartModal">Chiudi</button>
-    </div>
-  </div>
+<div class="modal-overlay" id="chartModal" role="dialog" aria-modal="true" aria-labelledby="chartModalTitle">
+ <div class="modal-box">
+ <p class="modal-title" id="chartModalTitle">Progressione pesi</p>
+ <div class="chart-container">
+ <canvas id="weightChart" aria-label="Grafico progressione pesi"></canvas>
+  <p class="chart-fallback" id="chartFallback" hidden></p>
+ </div>
+ <div class="modal-actions">
+ <button type="button" class="btn btn-secondary" id="closeChartModal">Chiudi</button>
+ </div>
+ </div>
 </div>
 
-<div id="toast" class="toast"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
-// ===================== STORAGE =====================
-const STORAGE_KEY = "gym_v2";
-function loadData() { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
-function saveData(d) { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); }
+"use strict";
+
+// ===================== STORAGE SICURO =====================
+const STORAGE_KEY = "gym_v2"; // Mantiene la chiave originale: i dati esistenti restano disponibili.
+const CHECKS_KEY = "gym_v2_checks";
+const RECOVERY_KEY = "gym_v2_recovery_before_upgrade";
+const THEME_KEY = "headerColor";
+const DAYS = ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato", "Domenica"];
+
+function parseJson(raw, fallback) {
+  if (!raw) return fallback;
+  try { return JSON.parse(raw); } catch { return fallback; }
+}
+
+function isPlainObject(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function normalizeRoot(value) {
+  return isPlainObject(value) ? value : {};
+}
+
+function readStoredData() {
+  return normalizeRoot(parseJson(localStorage.getItem(STORAGE_KEY), {}));
+}
+
+function readStoredChecks() {
+  return normalizeRoot(parseJson(localStorage.getItem(CHECKS_KEY), {}));
+}
+
+function writeStorage(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch (error) {
+    console.error("Salvataggio non riuscito:", error);
+    showToast("Spazio esaurito: esporta subito un backup", "⚠️", 4200);
+    return false;
+  }
+}
+
+function createRecoveryCopyOnce() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw && !localStorage.getItem(RECOVERY_KEY)) {
+      localStorage.setItem(RECOVERY_KEY, raw);
+    }
+  } catch (error) {
+    console.warn("Copia di recupero non creata:", error);
+  }
+}
+
+createRecoveryCopyOnce();
+let appData = readStoredData();
+let sessionChecks = readStoredChecks();
+
+function saveData() { return writeStorage(STORAGE_KEY, appData); }
+function saveChecks() { return writeStorage(CHECKS_KEY, sessionChecks); }
+function clone(value) { return JSON.parse(JSON.stringify(value)); }
 
 // ===================== STATO =====================
-const DAYS = ["Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato","Domenica"];
-let currentDay = DAYS[new Date().getDay() === 0 ? 6 : new Date().getDay() - 1];
+const jsDay = new Date().getDay();
+let currentDay = DAYS[jsDay === 0 ? 6 : jsDay - 1];
 let editIndex = null;
-let editType = null; // 'exercise' | 'section'
 let confirmCallback = null;
 let timerInterval = null;
-let totalMs = 0;
+let timerEndsAt = null;
+let remainingMs = 0;
 let chartInstance = null;
+let reorderMode = false;
+let undoState = null;
+let lastFocusedElement = null;
 
-// session-only checkboxes: { day: { index: { serie: bool } } }
-let sessionChecks = {};
+const $ = id => document.getElementById(id);
 
-// ===================== COLORS =====================
+function dayItems(day = currentDay) {
+  if (!Array.isArray(appData[day])) appData[day] = [];
+  return appData[day];
+}
+
+function rememberUndo(label) {
+  undoState = { data: clone(appData), checks: clone(sessionChecks), label };
+  $("undoBtn").hidden = false;
+}
+
+function clearUndo() {
+  undoState = null;
+  $("undoBtn").hidden = true;
+}
+
+function rollbackIfSaveFailed() {
+  if (!undoState) return;
+  appData = undoState.data;
+  sessionChecks = undoState.checks;
+  // Prova a riallineare entrambi gli archivi alla copia precedente.
+  // Se la quota è davvero esaurita, il valore dati originale è comunque ancora disponibile
+  // oppure nella chiave principale o nella copia di recupero creata all'avvio.
+  writeStorage(STORAGE_KEY, appData);
+  writeStorage(CHECKS_KEY, sessionChecks);
+  clearUndo();
+}
+
+function commitData() {
+  const okData = saveData();
+  const okChecks = saveChecks();
+  if (!okData || !okChecks) {
+    rollbackIfSaveFailed();
+    renderExercises();
+    return false;
+  }
+  $("undoBtn").hidden = false;
+  return true;
+}
+
+$("undoBtn").addEventListener("click", () => {
+  if (!undoState) return;
+  const label = undoState.label;
+  appData = undoState.data;
+  sessionChecks = undoState.checks;
+  saveData();
+  saveChecks();
+  clearUndo();
+  renderExercises();
+  showToast(`${label} annullato`, "↩️");
+});
+
+// ===================== TEMA =====================
 const COLORS = [
-  { label:"Notte", from:"#1a1a2e", to:"#16213e" },
-  { label:"Foresta", from:"#1b4332", to:"#2d6a4f" },
-  { label:"Oceano", from:"#0a2e4a", to:"#1a5276" },
-  { label:"Grafite", from:"#2c2c2c", to:"#444" },
-  { label:"Viola", from:"#3d1c6e", to:"#6a11cb" },
-  { label:"Tramonto", from:"#7b241c", to:"#e74c3c" },
-  { label:"Ambra", from:"#7d6608", to:"#d4ac0d" },
-  { label:"Indaco", from:"#1a237e", to:"#283593" },
-  { label:"Ruggine", from:"#6e2c00", to:"#d35400" },
-  { label:"Rosa", from:"#6d1c45", to:"#c0392b" },
+  { label: "Notte", from: "#111827", to: "#1f2937" },
+  { label: "Foresta", from: "#14532d", to: "#2d6a4f" },
+  { label: "Oceano", from: "#0c4a6e", to: "#0369a1" },
+  { label: "Grafite", from: "#27272a", to: "#52525b" },
+  { label: "Viola", from: "#4c1d95", to: "#7c3aed" },
+  { label: "Tramonto", from: "#9f1239", to: "#ea580c" },
+  { label: "Ambra", from: "#78350f", to: "#d97706" },
+  { label: "Indaco", from: "#312e81", to: "#4f46e5" },
+  { label: "Ruggine", from: "#7c2d12", to: "#c2410c" },
+  { label: "Rosa", from: "#831843", to: "#db2777" }
 ];
 
+function validHex(value) {
+  return typeof value === "string" && /^#[0-9a-f]{3,8}$/i.test(value);
+}
+
 function applyHeaderColor(from, to) {
-  const h = document.getElementById("appHeader");
-  h.style.background = `linear-gradient(135deg, ${from}, ${to})`;
+  if (!validHex(from) || !validHex(to)) return;
+  $("appHeader").style.background = `linear-gradient(135deg, ${from}, ${to})`;
 }
+
 function loadSavedColor() {
-  const c = localStorage.getItem("headerColor");
-  if (c) { const p = JSON.parse(c); applyHeaderColor(p.from, p.to); }
+  const saved = parseJson(localStorage.getItem(THEME_KEY), null);
+  if (saved && validHex(saved.from) && validHex(saved.to)) applyHeaderColor(saved.from, saved.to);
 }
-loadSavedColor();
 
 function buildColorGrid() {
-  const grid = document.getElementById("colorGrid");
-  const saved = localStorage.getItem("headerColor");
-  const savedParsed = saved ? JSON.parse(saved) : null;
-  grid.innerHTML = "";
-  COLORS.forEach(c => {
-    const el = document.createElement("div");
-    el.className = "color-swatch" + (savedParsed && savedParsed.from === c.from ? " selected" : "");
-    el.style.background = `linear-gradient(135deg, ${c.from}, ${c.to})`;
-    el.title = c.label;
-    el.addEventListener("click", () => {
-      document.querySelectorAll(".color-swatch").forEach(s => s.classList.remove("selected"));
-      el.classList.add("selected");
-      applyHeaderColor(c.from, c.to);
-      localStorage.setItem("headerColor", JSON.stringify({ from: c.from, to: c.to }));
+  const grid = $("colorGrid");
+  const saved = parseJson(localStorage.getItem(THEME_KEY), null);
+  grid.replaceChildren();
+  COLORS.forEach(color => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = `color-swatch${saved?.from === color.from ? " selected" : ""}`;
+    button.style.background = `linear-gradient(135deg, ${color.from}, ${color.to})`;
+    button.title = color.label;
+    button.setAttribute("aria-label", `Tema ${color.label}`);
+    button.addEventListener("click", () => {
+      document.querySelectorAll(".color-swatch").forEach(el => el.classList.remove("selected"));
+      button.classList.add("selected");
+      applyHeaderColor(color.from, color.to);
+      try { localStorage.setItem(THEME_KEY, JSON.stringify({ from: color.from, to: color.to })); }
+      catch { showToast("Tema applicato, ma non salvato", "⚠️"); }
     });
-    grid.appendChild(el);
+    grid.appendChild(button);
   });
 }
 
-// ===================== TOAST =====================
-function showToast(msg, icon = "✓") {
-  const t = document.getElementById("toast");
-  t.innerHTML = `<span>${icon}</span> ${msg}`;
-  t.classList.add("show");
-  clearTimeout(t._timeout);
-  t._timeout = setTimeout(() => t.classList.remove("show"), 2500);
+// ===================== UI HELPERS =====================
+function showToast(message, icon = "✓", duration = 2600) {
+  const toast = $("toast");
+  toast.replaceChildren();
+  const iconSpan = document.createElement("span");
+  iconSpan.textContent = icon;
+  const textSpan = document.createElement("span");
+  textSpan.textContent = message;
+  toast.append(iconSpan, textSpan);
+  toast.classList.add("show");
+  clearTimeout(toast._timeout);
+  toast._timeout = setTimeout(() => toast.classList.remove("show"), duration);
 }
 
-// ===================== MODAL HELPERS =====================
-function openModal(id) { document.getElementById(id).classList.add("open"); }
-function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+function openModal(id) {
+  const modal = $(id);
+  lastFocusedElement = document.activeElement;
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("modal-open");
+  requestAnimationFrame(() => {
+    const focusable = modal.querySelector("input:not([type='hidden']), textarea, button, [tabindex='0']");
+    focusable?.focus();
+  });
+}
 
-// ===================== CONFIRM MODAL =====================
-function confirmAction(msg, cb) {
-  document.getElementById("confirmMsg").textContent = msg;
-  confirmCallback = cb;
+function closeModal(id) {
+  const modal = $(id);
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+  if (!document.querySelector(".modal-overlay.open")) document.body.classList.remove("modal-open");
+  if (lastFocusedElement instanceof HTMLElement) lastFocusedElement.focus({ preventScroll: true });
+}
+
+function closeTopModal() {
+  const modals = [...document.querySelectorAll(".modal-overlay.open")];
+  const modal = modals.at(-1);
+  if (modal) closeModal(modal.id);
+}
+
+function confirmAction(message, callback, confirmLabel = "Elimina") {
+  $("confirmMsg").textContent = message;
+  $("confirmOk").textContent = confirmLabel;
+  confirmCallback = callback;
   openModal("confirmModal");
 }
-document.getElementById("confirmOk").addEventListener("click", () => {
-  closeModal("confirmModal");
-  if (confirmCallback) confirmCallback();
-});
-document.getElementById("confirmCancel").addEventListener("click", () => closeModal("confirmModal"));
 
-// Close modals on overlay click
+$("confirmOk").addEventListener("click", () => {
+  const callback = confirmCallback;
+  confirmCallback = null;
+  closeModal("confirmModal");
+  callback?.();
+});
+$("confirmCancel").addEventListener("click", () => {
+  confirmCallback = null;
+  closeModal("confirmModal");
+});
+
 document.querySelectorAll(".modal-overlay").forEach(overlay => {
-  overlay.addEventListener("click", e => {
-    if (e.target === overlay) overlay.classList.remove("open");
+  overlay.setAttribute("aria-hidden", "true");
+  overlay.addEventListener("click", event => {
+    if (event.target === overlay) closeModal(overlay.id);
   });
 });
 
-// ===================== DAY TABS =====================
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeTopModal();
+});
+
+// ===================== GIORNI =====================
 function buildTabs() {
-  const tabs = document.getElementById("dayTabs");
-  tabs.innerHTML = "";
+  const tabs = $("dayTabs");
+  tabs.replaceChildren();
   DAYS.forEach(day => {
-    const tab = document.createElement("div");
-    tab.className = "day-tab" + (day === currentDay ? " active" : "");
+    const tab = document.createElement("button");
+    tab.type = "button";
+    tab.className = `day-tab${day === currentDay ? " active" : ""}`;
     tab.textContent = day;
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-selected", String(day === currentDay));
     tab.addEventListener("click", () => {
       currentDay = day;
-      document.querySelectorAll(".day-tab").forEach(t => t.classList.remove("active"));
-      tab.classList.add("active");
+      document.querySelectorAll(".day-tab").forEach(el => {
+        const active = el.textContent === day;
+        el.classList.toggle("active", active);
+        el.setAttribute("aria-selected", String(active));
+      });
+      tab.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
       renderExercises();
     });
     tabs.appendChild(tab);
   });
 }
-buildTabs();
 
-// ===================== PROGRESS BAR =====================
-function updateProgress() {
-  const data = loadData();
-  const exercises = (data[currentDay] || []).filter(e => !e.isSection);
-  const checks = sessionChecks[currentDay] || {};
-  let total = 0, done = 0;
-  exercises.forEach((ex, i) => {
-    const serieCount = parseSeriesCount(ex.reps);
-    total += serieCount;
-    const exChecks = checks[i] || {};
-    for (let s = 0; s < serieCount; s++) {
-      if (exChecks[s]) done++;
-    }
-  });
-  const pct = total ? Math.round((done / total) * 100) : 0;
-  document.getElementById("progressFill").style.width = pct + "%";
+// ===================== PARSING =====================
+function parseSeriesCount(value) {
+  if (!value) return 3;
+  const match = String(value).trim().match(/^(\d{1,2})\s*(?:[x×*]|serie|set)?/i);
+  const count = match ? Number(match[1]) : 3;
+  return Number.isFinite(count) ? Math.min(Math.max(count, 1), 20) : 3;
 }
 
-function parseSeriesCount(repsStr) {
-  if (!repsStr) return 3;
-  const m = repsStr.match(/^(\d+)/);
-  return m ? parseInt(m[1]) : 3;
+function parseRestMs(value) {
+  if (!value) return 90000;
+  const text = String(value).trim().toLowerCase().replace(",", ".");
+  const colon = text.match(/^(\d+)\s*:\s*(\d{1,2})$/);
+  if (colon) return (Number(colon[1]) * 60 + Number(colon[2])) * 1000;
+  const minutes = text.match(/([\d.]+)\s*(?:min|m\b)/);
+  const seconds = text.match(/(\d+)\s*(?:sec|s\b)/);
+  if (minutes || seconds) return Math.round(((Number(minutes?.[1] || 0) * 60) + Number(seconds?.[1] || 0)) * 1000);
+  const firstNumber = text.match(/[\d.]+/);
+  return firstNumber ? Math.round(Number(firstNumber[0]) * 1000) : 90000;
+}
+
+function parseWeight(value) {
+  const match = String(value ?? "").replace(",", ".").match(/-?\d+(?:\.\d+)?/);
+  return match ? Number(match[0]) : null;
+}
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+function currentWeight(exercise) {
+  const history = Array.isArray(exercise.weightHistory) ? exercise.weightHistory : [];
+  const last = history.at(-1);
+  return isPlainObject(last) ? (last.weight ?? "") : (last ?? "");
+}
+
+// ===================== CHECK SERIE E AVANZAMENTO =====================
+function checksForDay(day = currentDay) {
+  if (!isPlainObject(sessionChecks[day])) sessionChecks[day] = {};
+  return sessionChecks[day];
+}
+
+function remapChecksAfterMove(day, oldIndex, newIndex, itemCount) {
+  const oldMap = checksForDay(day);
+  const rows = Array.from({ length: itemCount }, (_, index) => oldMap[index] || {});
+  const [moved] = rows.splice(oldIndex, 1);
+  rows.splice(newIndex, 0, moved || {});
+  sessionChecks[day] = Object.fromEntries(rows.map((row, index) => [index, row]));
+}
+
+function remapChecksAfterDelete(day, deletedIndex, itemCountBeforeDelete) {
+  const oldMap = checksForDay(day);
+  const rows = Array.from({ length: itemCountBeforeDelete }, (_, index) => oldMap[index] || {});
+  rows.splice(deletedIndex, 1);
+  sessionChecks[day] = Object.fromEntries(rows.map((row, index) => [index, row]));
+}
+
+function updateProgress() {
+  const items = dayItems();
+  const checks = checksForDay();
+  let total = 0;
+  let done = 0;
+  items.forEach((item, realIndex) => {
+    if (item?.isSection) return;
+    const series = parseSeriesCount(item?.reps);
+    total += series;
+    const itemChecks = checks[realIndex] || {};
+    for (let seriesIndex = 0; seriesIndex < series; seriesIndex += 1) {
+      if (itemChecks[seriesIndex]) done += 1;
+    }
+  });
+  const percentage = total ? Math.round((done / total) * 100) : 0;
+  $("progressFill").style.width = `${percentage}%`;
+  $("progressFill").parentElement.setAttribute("aria-valuenow", String(percentage));
+  $("progressLabel").textContent = total ? `${done}/${total} serie · ${percentage}%` : "Nessuna serie";
+}
+
+function toggleSeries(itemIndex, seriesIndex, element) {
+  const dayChecks = checksForDay();
+  if (!isPlainObject(dayChecks[itemIndex])) dayChecks[itemIndex] = {};
+  const next = !dayChecks[itemIndex][seriesIndex];
+  dayChecks[itemIndex][seriesIndex] = next;
+  element.classList.toggle("done", next);
+  element.setAttribute("aria-pressed", String(next));
+  element.textContent = next ? "✓" : String(seriesIndex + 1);
+  saveChecks();
+  updateProgress();
 }
 
 // ===================== RENDER =====================
-function renderExercises() {
-  const data = loadData();
-  const items = data[currentDay] || [];
-  const container = document.getElementById("exerciseContainer");
-  container.innerHTML = "";
+function actionButton(action, index, icon, label, className = "btn-secondary", disabled = false) {
+  return `<button type="button" class="btn ${className} btn-sm btn-icon" data-action="${action}" data-index="${index}" title="${label}" aria-label="${label}" ${disabled ? "disabled" : ""}><i class="fa ${icon}" aria-hidden="true"></i></button>`;
+}
 
-  if (items.length === 0) {
-    container.innerHTML = `<div class="empty-state"><i class="fa fa-dumbbell"></i><p>Nessun esercizio per ${currentDay}.<br>Aggiungi il primo esercizio!</p></div>`;
+function reorderControls(index, count) {
+  return `<div class="quick-move-controls" aria-label="Spostamento rapido">
+    ${actionButton("moveTop", index, "fa-angles-up", "Sposta all'inizio", "btn-secondary", index === 0)}
+    ${actionButton("moveUp", index, "fa-arrow-up", "Sposta sopra", "btn-secondary", index === 0)}
+    ${actionButton("moveDown", index, "fa-arrow-down", "Sposta sotto", "btn-secondary", index === count - 1)}
+    ${actionButton("moveBottom", index, "fa-angles-down", "Sposta alla fine", "btn-secondary", index === count - 1)}
+  </div>`;
+}
+
+function renderSection(section, index, container, count) {
+  const card = document.createElement("div");
+  card.className = "section-card sortable-item";
+  card.dataset.index = String(index);
+  card.innerHTML = `
+    <div class="item-leading">
+      <button type="button" class="drag-handle" aria-label="Trascina sezione" title="Trascina"><i class="fa fa-grip-vertical" aria-hidden="true"></i></button>
+      <strong><span aria-hidden="true">📌</span> ${escapeHtml(section.sectionName || "Sezione")}</strong>
+    </div>
+    <div class="section-actions standard-actions">
+      ${actionButton("editSection", index, "fa-pencil", "Rinomina", "btn-info")}
+      ${actionButton("delete", index, "fa-trash", "Elimina", "btn-danger")}
+    </div>
+    ${reorderControls(index, count)}`;
+  container.appendChild(card);
+}
+
+function renderExercise(exercise, index, container, count) {
+  const card = document.createElement("article");
+  card.className = "card exercise-card sortable-item";
+  card.dataset.index = String(index);
+
+  const history = Array.isArray(exercise.weightHistory) ? exercise.weightHistory : [];
+  const weight = currentWeight(exercise);
+  const chartButton = history.length > 1
+    ? actionButton("showChart", index, "fa-chart-line", "Grafico progressione", "btn-info")
+    : "";
+
+  const meta = [
+    weight !== "" ? `<span class="meta-chip chip-weight"><i class="fa fa-dumbbell" aria-hidden="true"></i> ${escapeHtml(weight)}</span>` : "",
+    exercise.reps ? `<span class="meta-chip chip-reps"><i class="fa fa-repeat" aria-hidden="true"></i> ${escapeHtml(exercise.reps)}</span>` : "",
+    exercise.cardio ? `<span class="meta-chip chip-time"><i class="fa fa-clock" aria-hidden="true"></i> ${escapeHtml(exercise.cardio)}</span>` : ""
+  ].join("");
+
+  let historyHtml = "";
+  if (history.length > 1) {
+    const entries = history.slice(-6);
+    historyHtml = `<div class="weight-history-row" aria-label="Storico pesi"><i class="fa fa-arrow-trend-up" aria-hidden="true"></i>${entries.map((entry, entryIndex) => {
+      const entryWeight = isPlainObject(entry) ? entry.weight : entry;
+      const date = isPlainObject(entry) && entry.date ? `<small>(${escapeHtml(entry.date)})</small>` : "";
+      const current = entryIndex === entries.length - 1 ? " current" : "";
+      const arrow = entryIndex < entries.length - 1 ? `<span class="weight-arrow">→</span>` : "";
+      return `<span class="weight-entry${current}">${escapeHtml(entryWeight)} ${date}</span>${arrow}`;
+    }).join("")}</div>`;
+  }
+
+  const seriesCount = parseSeriesCount(exercise.reps);
+  const itemChecks = checksForDay()[index] || {};
+  const seriesButtons = Array.from({ length: seriesCount }, (_, seriesIndex) => {
+    const done = Boolean(itemChecks[seriesIndex]);
+    return `<button type="button" class="serie-check${done ? " done" : ""}" data-action="toggleSeries" data-index="${index}" data-serie="${seriesIndex}" aria-pressed="${done}" aria-label="Serie ${seriesIndex + 1}">${done ? "✓" : seriesIndex + 1}</button>`;
+  }).join("");
+  const restButton = exercise.cardio
+    ? `<button type="button" class="rest-btn" data-action="startRest" data-ms="${parseRestMs(exercise.cardio)}"><i class="fa fa-clock" aria-hidden="true"></i> Recupero</button>`
+    : "";
+  const notes = exercise.notes
+    ? `<div class="note-box"><i class="fa fa-note-sticky" aria-hidden="true"></i><span>${escapeHtml(exercise.notes)}</span></div>`
+    : "";
+
+  card.innerHTML = `
+    <div class="exercise-header">
+      <div class="item-leading exercise-title-wrap">
+        <button type="button" class="drag-handle" aria-label="Trascina esercizio" title="Trascina"><i class="fa fa-grip-vertical" aria-hidden="true"></i></button>
+        <span class="exercise-name">${escapeHtml(exercise.name || "Esercizio")}</span>
+      </div>
+      <div class="exercise-actions standard-actions">
+        ${chartButton}
+        ${actionButton("edit", index, "fa-pencil", "Modifica", "btn-warn")}
+        ${actionButton("delete", index, "fa-trash", "Elimina", "btn-danger")}
+      </div>
+      ${reorderControls(index, count)}
+    </div>
+    ${meta ? `<div class="exercise-meta">${meta}</div>` : ""}
+    ${historyHtml}
+    <div class="series-row"><span class="series-label">Serie</span>${seriesButtons}${restButton}</div>
+    ${notes}`;
+  container.appendChild(card);
+}
+
+function renderExercises() {
+  const items = dayItems();
+  const container = $("exerciseContainer");
+  container.replaceChildren();
+  $("dayHeading").textContent = currentDay;
+
+  if (!items.length) {
+    container.innerHTML = `<div class="empty-state"><i class="fa fa-dumbbell" aria-hidden="true"></i><p>Nessun esercizio per ${escapeHtml(currentDay)}.</p><button type="button" class="btn btn-primary" data-empty-add><i class="fa fa-plus" aria-hidden="true"></i> Aggiungi il primo</button></div>`;
+    container.querySelector("[data-empty-add]")?.addEventListener("click", openNewExercise);
     updateProgress();
     return;
   }
 
-  // Map real indices (including sections) for sortable
-  items.forEach((ex, index) => {
-    if (ex.isSection) {
-      renderSection(ex, index, container);
-    } else {
-      renderExercise(ex, index, container);
-    }
+  items.forEach((item, index) => {
+    if (item?.isSection) renderSection(item, index, container, items.length);
+    else renderExercise(item || {}, index, container, items.length);
   });
-
   initSortable(container);
   updateProgress();
 }
 
-function renderSection(ex, index, container) {
-  const div = document.createElement("div");
-  div.className = "section-card";
-  div.dataset.index = index;
-  div.innerHTML = `
-    <strong><i class="fa fa-grip-dots-vertical drag-handle" style="cursor:grab;color:#93c5e8;font-size:13px"></i>
-      📌 ${escHtml(ex.sectionName)}
-    </strong>
-    <div class="section-actions">
-      <button class="btn btn-info btn-sm btn-icon" data-action="editSection" data-index="${index}" title="Rinomina"><i class="fa fa-pencil"></i></button>
-      <button class="btn btn-danger btn-sm btn-icon" data-action="delete" data-index="${index}" title="Elimina"><i class="fa fa-trash"></i></button>
-      <button class="btn btn-secondary btn-sm btn-icon" data-action="moveUp" data-index="${index}" title="Su"><i class="fa fa-arrow-up"></i></button>
-      <button class="btn btn-secondary btn-sm btn-icon" data-action="moveDown" data-index="${index}" title="Giù"><i class="fa fa-arrow-down"></i></button>
-    </div>`;
-  container.appendChild(div);
-}
-
-function renderExercise(ex, index, container) {
-  const div = document.createElement("div");
-  div.className = "card exercise-card";
-  div.dataset.index = index;
-
-  // Header
-  let headerHTML = `<div class="exercise-header">
-    <div style="display:flex;align-items:center;gap:8px;flex:1">
-      <span class="drag-handle"><i class="fa fa-grip-dots-vertical" style="color:#ccc"></i></span>
-      <span class="exercise-name">${escHtml(ex.name)}</span>
-    </div>
-    <div class="exercise-actions">`;
-
-  if (ex.weightHistory && ex.weightHistory.length > 1) {
-    headerHTML += `<button class="btn btn-info btn-sm btn-icon" data-action="showChart" data-index="${index}" title="Grafico progressione"><i class="fa fa-chart-line"></i></button>`;
-  }
-  headerHTML += `
-      <button class="btn btn-warn btn-sm btn-icon" data-action="edit" data-index="${index}" title="Modifica"><i class="fa fa-pencil"></i></button>
-      <button class="btn btn-danger btn-sm btn-icon" data-action="delete" data-index="${index}" title="Elimina"><i class="fa fa-trash"></i></button>
-      <button class="btn btn-secondary btn-sm btn-icon" data-action="moveUp" data-index="${index}" title="Su"><i class="fa fa-arrow-up"></i></button>
-      <button class="btn btn-secondary btn-sm btn-icon" data-action="moveDown" data-index="${index}" title="Giù"><i class="fa fa-arrow-down"></i></button>
-    </div>
-  </div>`;
-
-  // Meta chips
-  let metaHTML = `<div class="exercise-meta">`;
-  if (ex.weightHistory && ex.weightHistory.length) {
-    const cur = ex.weightHistory[ex.weightHistory.length - 1];
-    metaHTML += `<span class="meta-chip chip-weight"><i class="fa fa-dumbbell"></i> ${escHtml(cur.weight || cur)}</span>`;
-  }
-  if (ex.reps) metaHTML += `<span class="meta-chip chip-reps"><i class="fa fa-repeat"></i> ${escHtml(ex.reps)}</span>`;
-  if (ex.cardio) metaHTML += `<span class="meta-chip chip-time"><i class="fa fa-clock"></i> ${escHtml(ex.cardio)}</span>`;
-  metaHTML += `</div>`;
-
-  // Weight history trail
-  let historyHTML = "";
-  if (ex.weightHistory && ex.weightHistory.length > 1) {
-    const entries = ex.weightHistory.slice(-6);
-    historyHTML = `<div class="weight-history-row"><i class="fa fa-arrow-trend-up" style="color:var(--accent)"></i>`;
-    entries.forEach((e, i) => {
-      const isCurrent = i === entries.length - 1;
-      const weight = typeof e === "object" ? e.weight : e;
-      const date = typeof e === "object" && e.date ? `<span style="color:var(--muted);font-size:10px">(${e.date})</span>` : "";
-      historyHTML += `<span class="weight-entry${isCurrent ? " current" : ""}">${escHtml(weight)} ${date}</span>`;
-      if (i < entries.length - 1) historyHTML += `<span class="weight-arrow">→</span>`;
-    });
-    historyHTML += `</div>`;
-  }
-
-  // Serie checkboxes
-  const serieCount = parseSeriesCount(ex.reps);
-  const checks = (sessionChecks[currentDay] || {})[index] || {};
-  let seriesHTML = `<div class="series-row"><span class="series-label">Serie</span>`;
-  for (let s = 0; s < serieCount; s++) {
-    const done = checks[s] ? "done" : "";
-    seriesHTML += `<div class="serie-check ${done}" data-action="toggleSerie" data-index="${index}" data-serie="${s}">${done ? "✓" : ""}</div>`;
-  }
-  if (ex.cardio) {
-    const ms = parseRecuperoMs(ex.cardio);
-    seriesHTML += `<button class="rest-btn" data-action="startRest" data-ms="${ms}"><i class="fa fa-clock"></i> Recupero</button>`;
-  }
-  seriesHTML += `</div>`;
-
-  // Note
-  let noteHTML = "";
-  if (ex.notes) noteHTML = `<div class="note-box"><i class="fa fa-note-sticky" style="color:var(--muted);margin-right:5px"></i>${escHtml(ex.notes)}</div>`;
-
-  div.innerHTML = headerHTML + metaHTML + historyHTML + seriesHTML + noteHTML;
-  container.appendChild(div);
-}
-
-function parseRecuperoMs(str) {
-  if (!str) return 90000;
-  const m = str.match(/(\d+)/g);
-  if (!m) return 90000;
-  if (str.includes(":")) return parseInt(m[0]) * 60000 + (parseInt(m[1]) || 0) * 1000;
-  if (str.toLowerCase().includes("min")) return parseInt(m[0]) * 60000;
-  return parseInt(m[0]) * 1000;
-}
-
-function escHtml(str) {
-  if (!str) return "";
-  return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-}
-
-// ===================== SORTABLE =====================
+// ===================== RIORDINO =====================
 function initSortable(container) {
-  if (container._sortable) container._sortable.destroy();
-  container._sortable = Sortable.create(container, {
-    animation: 150,
+  if (container._sortable?.destroy) container._sortable.destroy();
+  if (typeof window.Sortable === "undefined") return;
+  container._sortable = window.Sortable.create(container, {
+    animation: 180,
     ghostClass: "sortable-ghost",
     chosenClass: "sortable-chosen",
+    dragClass: "sortable-drag",
     handle: ".drag-handle",
-    onEnd(evt) {
-      const data = loadData();
-      const items = data[currentDay] || [];
-      const moved = items.splice(evt.oldIndex, 1)[0];
-      items.splice(evt.newIndex, 0, moved);
-      data[currentDay] = items;
-      saveData(data);
+    delay: 100,
+    delayOnTouchOnly: true,
+    touchStartThreshold: 5,
+    fallbackOnBody: true,
+    onEnd(event) {
+      const oldIndex = event.oldIndex;
+      const newIndex = event.newIndex;
+      if (oldIndex == null || newIndex == null || oldIndex === newIndex) return;
+      rememberUndo("Riordino");
+      const items = dayItems();
+      remapChecksAfterMove(currentDay, oldIndex, newIndex, items.length);
+      const [moved] = items.splice(oldIndex, 1);
+      items.splice(newIndex, 0, moved);
+      if (commitData()) showToast("Ordine aggiornato", "↕️");
       renderExercises();
-      showToast("Ordine aggiornato");
     }
   });
 }
 
-// ===================== EVENT DELEGATION =====================
-document.getElementById("exerciseContainer").addEventListener("click", e => {
-  const target = e.target.closest("[data-action]");
-  if (!target) return;
+function moveItem(index, targetIndex) {
+  const items = dayItems();
+  if (!Number.isInteger(index) || !Number.isInteger(targetIndex)) return;
+  if (index < 0 || index >= items.length || targetIndex < 0 || targetIndex >= items.length || index === targetIndex) return;
+  rememberUndo("Spostamento");
+  remapChecksAfterMove(currentDay, index, targetIndex, items.length);
+  const [moved] = items.splice(index, 1);
+  items.splice(targetIndex, 0, moved);
+  if (commitData()) showToast("Elemento spostato", "↕️");
+  renderExercises();
+}
+
+function setReorderMode(enabled) {
+  reorderMode = enabled;
+  document.body.classList.toggle("reorder-mode", enabled);
+  $("reorderBtn").classList.toggle("active", enabled);
+  $("reorderBtn").setAttribute("aria-pressed", String(enabled));
+  $("reorderBtnLabel").textContent = enabled ? "Fine" : "Riordina";
+  $("reorderHint").hidden = !enabled;
+  if (enabled) showToast("Usa le frecce doppie o trascina la maniglia", "↕️", 3400);
+}
+
+$("reorderBtn").addEventListener("click", () => setReorderMode(!reorderMode));
+
+// ===================== AZIONI CONTENITORE =====================
+$("exerciseContainer").addEventListener("click", event => {
+  const target = event.target.closest("[data-action]");
+  if (!target || target.disabled) return;
   const action = target.dataset.action;
-  const index = parseInt(target.dataset.index);
+  const index = Number(target.dataset.index);
+  const items = dayItems();
 
   if (action === "edit") openEditExercise(index);
-  if (action === "editSection") openEditSection(index);
-  if (action === "delete") {
-    const data = loadData();
-    const name = data[currentDay][index].name || data[currentDay][index].sectionName;
-    confirmAction(`Eliminare "${name}"?`, () => {
-      deleteItem(index);
-    });
-  }
-  if (action === "moveUp") moveItem(index, -1);
-  if (action === "moveDown") moveItem(index, 1);
-  if (action === "toggleSerie") toggleSerie(index, parseInt(target.dataset.serie), target);
-  if (action === "showChart") showChart(index);
-  if (action === "startRest") {
-    totalMs = parseInt(target.dataset.ms);
+  else if (action === "editSection") openEditSection(index);
+  else if (action === "delete") {
+    const item = items[index];
+    if (!item) return;
+    const name = item.name || item.sectionName || "questo elemento";
+    confirmAction(`Eliminare “${name}”? Potrai usare Annulla subito dopo.`, () => deleteItem(index));
+  } else if (action === "moveUp") moveItem(index, index - 1);
+  else if (action === "moveDown") moveItem(index, index + 1);
+  else if (action === "moveTop") moveItem(index, 0);
+  else if (action === "moveBottom") moveItem(index, items.length - 1);
+  else if (action === "toggleSeries") toggleSeries(index, Number(target.dataset.serie), target);
+  else if (action === "showChart") showChart(index);
+  else if (action === "startRest") {
+    setTimer(Number(target.dataset.ms));
     openModal("timerModal");
-    startTimerInterval();
+    startTimer();
   }
 });
-
-// ===================== SERIE CHECKS =====================
-function toggleSerie(exIndex, serie, el) {
-  if (!sessionChecks[currentDay]) sessionChecks[currentDay] = {};
-  if (!sessionChecks[currentDay][exIndex]) sessionChecks[currentDay][exIndex] = {};
-  const cur = sessionChecks[currentDay][exIndex][serie];
-  sessionChecks[currentDay][exIndex][serie] = !cur;
-  el.classList.toggle("done", !cur);
-  el.textContent = !cur ? "✓" : "";
-  updateProgress();
-}
 
 // ===================== CRUD =====================
 function deleteItem(index) {
-  const data = loadData();
-  data[currentDay].splice(index, 1);
-  saveData(data);
-  renderExercises();
-  showToast("Eliminato", "🗑️");
-}
-
-function moveItem(index, dir) {
-  const data = loadData();
-  const items = data[currentDay] || [];
-  const newIndex = index + dir;
-  if (newIndex < 0 || newIndex >= items.length) return;
-  [items[index], items[newIndex]] = [items[newIndex], items[index]];
-  data[currentDay] = items;
-  saveData(data);
+  const items = dayItems();
+  if (!items[index]) return;
+  rememberUndo("Eliminazione");
+  remapChecksAfterDelete(currentDay, index, items.length);
+  items.splice(index, 1);
+  if (commitData()) showToast("Elemento eliminato", "🗑️");
   renderExercises();
 }
 
-// ===================== ESERCIZIO MODAL =====================
-document.getElementById("addExerciseBtn").addEventListener("click", () => {
+function openNewExercise() {
   editIndex = null;
-  document.getElementById("exerciseModalTitle").textContent = "Aggiungi esercizio";
-  document.getElementById("saveExerciseBtn").textContent = "Aggiungi";
-  ["fName","fWeight","fReps","fCardio","fNotes"].forEach(id => document.getElementById(id).value = "");
+  $("exerciseModalTitle").textContent = "Aggiungi esercizio";
+  $("saveExerciseBtn").textContent = "Aggiungi";
+  ["fName", "fWeight", "fReps", "fCardio", "fNotes"].forEach(id => { $(id).value = ""; });
   openModal("exerciseModal");
-  document.getElementById("fName").focus();
-});
+  $("fName").focus();
+}
+
+$("addExerciseBtn").addEventListener("click", openNewExercise);
 
 function openEditExercise(index) {
-  const data = loadData();
-  const ex = data[currentDay][index];
+  const exercise = dayItems()[index];
+  if (!exercise || exercise.isSection) return;
   editIndex = index;
-  document.getElementById("exerciseModalTitle").textContent = "Modifica esercizio";
-  document.getElementById("saveExerciseBtn").textContent = "Aggiorna";
-  document.getElementById("fName").value = ex.name || "";
-  const lastW = ex.weightHistory?.length ? (typeof ex.weightHistory[ex.weightHistory.length-1] === "object" ? ex.weightHistory[ex.weightHistory.length-1].weight : ex.weightHistory[ex.weightHistory.length-1]) : "";
-  document.getElementById("fWeight").value = lastW;
-  document.getElementById("fReps").value = ex.reps || "";
-  document.getElementById("fCardio").value = ex.cardio || "";
-  document.getElementById("fNotes").value = ex.notes || "";
+  $("exerciseModalTitle").textContent = "Modifica esercizio";
+  $("saveExerciseBtn").textContent = "Aggiorna";
+  $("fName").value = exercise.name || "";
+  $("fWeight").value = currentWeight(exercise);
+  $("fReps").value = exercise.reps || "";
+  $("fCardio").value = exercise.cardio || "";
+  $("fNotes").value = exercise.notes || "";
   openModal("exerciseModal");
-  document.getElementById("fName").focus();
+  $("fName").focus();
 }
 
-document.getElementById("saveExerciseBtn").addEventListener("click", () => {
-  const name = document.getElementById("fName").value.trim();
-  const weight = document.getElementById("fWeight").value.trim();
-  const reps = document.getElementById("fReps").value.trim();
-  const cardio = document.getElementById("fCardio").value.trim();
-  const notes = document.getElementById("fNotes").value.trim();
-  if (!name) { document.getElementById("fName").focus(); return; }
+$("saveExerciseBtn").addEventListener("click", () => {
+  const name = $("fName").value.trim();
+  const weight = $("fWeight").value.trim();
+  const reps = $("fReps").value.trim();
+  const cardio = $("fCardio").value.trim();
+  const notes = $("fNotes").value.trim();
+  if (!name) {
+    $("fName").setCustomValidity("Inserisci il nome dell'esercizio");
+    $("fName").reportValidity();
+    $("fName").addEventListener("input", () => $("fName").setCustomValidity(""), { once: true });
+    return;
+  }
 
-  const data = loadData();
-  if (!data[currentDay]) data[currentDay] = [];
-  const today = new Date().toLocaleDateString("it-IT", { day:"2-digit", month:"2-digit" });
+  rememberUndo(editIndex === null ? "Aggiunta" : "Modifica");
+  const items = dayItems();
+  const today = new Date().toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit", year: "numeric" });
 
-  if (editIndex !== null) {
-    const ex = data[currentDay][editIndex];
-    ex.name = name;
+  if (editIndex !== null && items[editIndex] && !items[editIndex].isSection) {
+    const exercise = items[editIndex];
+    exercise.name = name;
+    if (!Array.isArray(exercise.weightHistory)) exercise.weightHistory = [];
     if (weight) {
-      if (!ex.weightHistory) ex.weightHistory = [];
-      const last = ex.weightHistory.length ? (typeof ex.weightHistory[ex.weightHistory.length-1] === "object" ? ex.weightHistory[ex.weightHistory.length-1].weight : ex.weightHistory[ex.weightHistory.length-1]) : null;
-      if (last !== weight) ex.weightHistory.push({ weight, date: today });
+      const previous = String(currentWeight(exercise));
+      if (previous !== weight) exercise.weightHistory.push({ weight, date: today });
     }
-    ex.reps = reps || null;
-    ex.cardio = cardio || null;
-    ex.notes = notes || null;
-    showToast("Esercizio aggiornato", "✏️");
+    exercise.reps = reps || null;
+    exercise.cardio = cardio || null;
+    exercise.notes = notes || null;
   } else {
-    data[currentDay].push({
+    items.push({
       name,
       weightHistory: weight ? [{ weight, date: today }] : [],
       reps: reps || null,
       cardio: cardio || null,
       notes: notes || null
     });
-    showToast("Esercizio aggiunto", "💪");
   }
 
-  saveData(data);
-  closeModal("exerciseModal");
-  renderExercises();
+  const wasEdit = editIndex !== null;
+  if (commitData()) {
+    closeModal("exerciseModal");
+    renderExercises();
+    showToast(wasEdit ? "Esercizio aggiornato" : "Esercizio aggiunto", wasEdit ? "✏️" : "💪");
+  }
 });
 
-document.getElementById("closeExerciseModal").addEventListener("click", () => closeModal("exerciseModal"));
-
-// Enter key to save
-document.getElementById("exerciseModal").addEventListener("keydown", e => {
-  if (e.key === "Enter" && e.target.tagName !== "TEXTAREA") document.getElementById("saveExerciseBtn").click();
+$("closeExerciseModal").addEventListener("click", () => closeModal("exerciseModal"));
+$("exerciseModal").addEventListener("keydown", event => {
+  if (event.key === "Enter" && event.target.tagName !== "TEXTAREA") {
+    event.preventDefault();
+    $("saveExerciseBtn").click();
+  }
 });
 
-// ===================== SEZIONE MODAL =====================
-document.getElementById("addSectionBtn").addEventListener("click", () => {
+$("addSectionBtn").addEventListener("click", () => {
   editIndex = null;
-  document.getElementById("sectionModalTitle").textContent = "Crea sezione";
-  document.getElementById("saveSectionBtn").textContent = "Crea";
-  document.getElementById("fSectionName").value = "";
+  $("sectionModalTitle").textContent = "Crea sezione";
+  $("saveSectionBtn").textContent = "Crea";
+  $("fSectionName").value = "";
   openModal("sectionModal");
-  document.getElementById("fSectionName").focus();
+  $("fSectionName").focus();
 });
 
 function openEditSection(index) {
-  const data = loadData();
+  const section = dayItems()[index];
+  if (!section?.isSection) return;
   editIndex = index;
-  document.getElementById("sectionModalTitle").textContent = "Rinomina sezione";
-  document.getElementById("saveSectionBtn").textContent = "Salva";
-  document.getElementById("fSectionName").value = data[currentDay][index].sectionName;
+  $("sectionModalTitle").textContent = "Rinomina sezione";
+  $("saveSectionBtn").textContent = "Salva";
+  $("fSectionName").value = section.sectionName || "";
   openModal("sectionModal");
-  document.getElementById("fSectionName").focus();
+  $("fSectionName").focus();
 }
 
-document.getElementById("saveSectionBtn").addEventListener("click", () => {
-  const name = document.getElementById("fSectionName").value.trim();
-  if (!name) return;
-  const data = loadData();
-  if (!data[currentDay]) data[currentDay] = [];
-  if (editIndex !== null) {
-    data[currentDay][editIndex].sectionName = name;
-    showToast("Sezione rinominata", "📌");
-  } else {
-    data[currentDay].push({ isSection: true, sectionName: name });
-    showToast("Sezione aggiunta", "📌");
+$("saveSectionBtn").addEventListener("click", () => {
+  const name = $("fSectionName").value.trim();
+  if (!name) {
+    $("fSectionName").setCustomValidity("Inserisci il nome della sezione");
+    $("fSectionName").reportValidity();
+    $("fSectionName").addEventListener("input", () => $("fSectionName").setCustomValidity(""), { once: true });
+    return;
   }
-  saveData(data);
-  closeModal("sectionModal");
-  renderExercises();
+  rememberUndo(editIndex === null ? "Aggiunta" : "Modifica");
+  const items = dayItems();
+  const wasEdit = editIndex !== null && items[editIndex]?.isSection;
+  if (wasEdit) items[editIndex].sectionName = name;
+  else items.push({ isSection: true, sectionName: name });
+  if (commitData()) {
+    closeModal("sectionModal");
+    renderExercises();
+    showToast(wasEdit ? "Sezione rinominata" : "Sezione aggiunta", "📌");
+  }
 });
 
-document.getElementById("closeSectionModal").addEventListener("click", () => closeModal("sectionModal"));
-document.getElementById("sectionModal").addEventListener("keydown", e => {
-  if (e.key === "Enter") document.getElementById("saveSectionBtn").click();
+$("closeSectionModal").addEventListener("click", () => closeModal("sectionModal"));
+$("sectionModal").addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    $("saveSectionBtn").click();
+  }
 });
 
-// ===================== TIMER =====================
-document.getElementById("timerBtn").addEventListener("click", () => openModal("timerModal"));
-document.getElementById("closeTimerModal").addEventListener("click", () => {
-  closeModal("timerModal");
-  clearInterval(timerInterval);
-  timerInterval = null;
-});
+// ===================== TIMER PRECISO =====================
+function formatTimer(milliseconds) {
+  const safe = Math.max(0, Math.ceil(milliseconds / 1000));
+  const minutes = Math.floor(safe / 60);
+  const seconds = safe % 60;
+  return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+}
+
+function timerRemaining() {
+  return timerEndsAt ? Math.max(0, timerEndsAt - Date.now()) : Math.max(0, remainingMs);
+}
 
 function updateTimerDisplay() {
-  const m = Math.floor(totalMs / 60000);
-  const s = Math.floor((totalMs % 60000) / 1000);
-  const display = document.getElementById("timerDisplay");
-  display.textContent = `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
-  display.classList.toggle("urgent", totalMs > 0 && totalMs <= 10000);
+  const value = timerRemaining();
+  const display = $("timerDisplay");
+  display.textContent = formatTimer(value);
+  display.classList.toggle("urgent", value > 0 && value <= 10000);
+  document.title = timerEndsAt && value > 0 ? `${formatTimer(value)} · Allenamento` : "Allenamento 🏋️";
 }
 
-function startTimerInterval() {
+function finishTimer() {
   clearInterval(timerInterval);
+  timerInterval = null;
+  timerEndsAt = null;
+  remainingMs = 0;
   updateTimerDisplay();
-  timerInterval = setInterval(() => {
-    if (totalMs <= 0) {
-      clearInterval(timerInterval);
-      timerInterval = null;
-      document.getElementById("timerDisplay").textContent = "00:00";
-      document.getElementById("timerDisplay").classList.remove("urgent");
-      showToast("⏱ Recupero terminato!", "🔔");
-      if (navigator.vibrate) navigator.vibrate([300, 100, 300]);
-      return;
-    }
-    totalMs -= 1000;
-    updateTimerDisplay();
-  }, 1000);
+  document.title = "Allenamento 🏋️";
+  showToast("Recupero terminato!", "🔔", 4000);
+  if (navigator.vibrate) navigator.vibrate([250, 100, 250]);
 }
 
-document.getElementById("startTimer").addEventListener("click", () => {
-  const m = parseInt(document.getElementById("timerMin").value) || 0;
-  const s = parseInt(document.getElementById("timerSec").value) || 0;
-  totalMs = m * 60000 + s * 1000;
-  startTimerInterval();
-});
-
-document.getElementById("stopTimer").addEventListener("click", () => {
-  clearInterval(timerInterval);
-  timerInterval = null;
-});
-
-document.getElementById("resetTimer").addEventListener("click", () => {
-  clearInterval(timerInterval);
-  timerInterval = null;
-  totalMs = 0;
+function tickTimer() {
+  const left = timerRemaining();
   updateTimerDisplay();
-  showToast("Timer resettato");
-});
+  if (timerEndsAt && left <= 0) finishTimer();
+}
 
-document.querySelectorAll(".quickTimer").forEach(btn => {
-  btn.addEventListener("click", () => {
-    totalMs = parseInt(btn.dataset.ms);
-    startTimerInterval();
+function setTimer(milliseconds) {
+  remainingMs = Math.max(0, Number(milliseconds) || 0);
+  timerEndsAt = null;
+  updateTimerDisplay();
+}
+
+function startTimer() {
+  const value = timerRemaining();
+  if (value <= 0) {
+    showToast("Imposta una durata maggiore di zero", "⚠️");
+    return;
+  }
+  clearInterval(timerInterval);
+  timerEndsAt = Date.now() + value;
+  remainingMs = value;
+  tickTimer();
+  timerInterval = setInterval(tickTimer, 250);
+}
+
+function pauseTimer() {
+  remainingMs = timerRemaining();
+  timerEndsAt = null;
+  clearInterval(timerInterval);
+  timerInterval = null;
+  updateTimerDisplay();
+}
+
+$("timerBtn").addEventListener("click", () => openModal("timerModal"));
+$("closeTimerModal").addEventListener("click", () => closeModal("timerModal"));
+$("startTimer").addEventListener("click", () => {
+  if (!timerEndsAt) {
+    const minutes = Math.max(0, Number($("timerMin").value) || 0);
+    const seconds = Math.max(0, Number($("timerSec").value) || 0);
+    const inputMs = (minutes * 60 + seconds) * 1000;
+    if (inputMs > 0) setTimer(inputMs);
+  }
+  startTimer();
+});
+$("stopTimer").addEventListener("click", pauseTimer);
+$("resetTimer").addEventListener("click", () => {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  timerEndsAt = null;
+  remainingMs = 0;
+  updateTimerDisplay();
+  showToast("Timer azzerato", "↺");
+});
+document.querySelectorAll(".quickTimer").forEach(button => {
+  button.addEventListener("click", () => {
+    setTimer(Number(button.dataset.ms));
+    startTimer();
   });
 });
-
-// ===================== COLORE =====================
-document.getElementById("colorBtn").addEventListener("click", () => {
-  buildColorGrid();
-  openModal("colorModal");
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) tickTimer();
 });
-document.getElementById("closeColorModal").addEventListener("click", () => closeModal("colorModal"));
 
-// ===================== DATI =====================
-document.getElementById("dataBtn").addEventListener("click", () => openModal("dataModal"));
-document.getElementById("closeDataModal").addEventListener("click", () => closeModal("dataModal"));
-
-document.getElementById("exportBtn").addEventListener("click", () => {
-  const data = loadData();
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+// ===================== DATI E BACKUP =====================
+function downloadJson(value, filename) {
+  const blob = new Blob([JSON.stringify(value, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `allenamento_backup_${new Date().toISOString().slice(0,10)}.json`;
-  a.click();
-  URL.revokeObjectURL(url);
-  showToast("Backup esportato!", "💾");
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function isValidImport(value) {
+  if (!isPlainObject(value)) return false;
+  return Object.entries(value).every(([day, items]) => !DAYS.includes(day) || Array.isArray(items));
+}
+
+function updateRecoveryUi() {
+  const available = Boolean(localStorage.getItem(RECOVERY_KEY));
+  $("restoreRecoveryBtn").hidden = !available;
+  $("recoveryStatus").textContent = available
+    ? "È disponibile anche una copia di recupero automatica precedente all'aggiornamento."
+    : "La copia automatica sarà creata quando esistono dati da proteggere.";
+}
+
+$("dataBtn").addEventListener("click", () => {
+  updateRecoveryUi();
+  openModal("dataModal");
+});
+$("closeDataModal").addEventListener("click", () => closeModal("dataModal"));
+$("exportBtn").addEventListener("click", () => {
+  downloadJson(appData, `allenamento_backup_${new Date().toISOString().slice(0, 10)}.json`);
+  showToast("Backup esportato", "💾");
+});
+$("restoreRecoveryBtn").addEventListener("click", () => {
+  const recovery = parseJson(localStorage.getItem(RECOVERY_KEY), null);
+  if (!isValidImport(recovery)) {
+    showToast("Copia di recupero non valida", "⚠️");
+    return;
+  }
+  confirmAction("Ripristinare la copia precedente all'aggiornamento? I dati attuali resteranno annullabili.", () => {
+    rememberUndo("Ripristino");
+    appData = recovery;
+    sessionChecks = {};
+    if (commitData()) {
+      closeModal("dataModal");
+      renderExercises();
+      showToast("Copia ripristinata", "🛟");
+    }
+  }, "Ripristina");
 });
 
-document.getElementById("importFile").addEventListener("change", e => {
-  const file = e.target.files[0];
+$("importFile").addEventListener("change", event => {
+  const input = event.target;
+  const file = input.files?.[0];
   if (!file) return;
+  if (file.size > 5_000_000) {
+    showToast("File troppo grande (massimo 5 MB)", "⚠️");
+    input.value = "";
+    return;
+  }
   const reader = new FileReader();
-  reader.onload = evt => {
-    try {
-      const parsed = JSON.parse(evt.target.result);
-      confirmAction("Sovrascrivere tutti i dati esistenti con il file importato?", () => {
-        saveData(parsed);
+  reader.onload = loadEvent => {
+    const parsed = parseJson(loadEvent.target.result, null);
+    if (!isValidImport(parsed)) {
+      showToast("Backup JSON non valido", "❌");
+      input.value = "";
+      return;
+    }
+    confirmAction("Importare il backup e sostituire la scheda attuale? Potrai usare Annulla subito dopo.", () => {
+      rememberUndo("Importazione");
+      appData = parsed;
+      sessionChecks = {};
+      if (commitData()) {
         closeModal("dataModal");
         renderExercises();
-        showToast("Dati importati!", "✅");
-      });
-    } catch {
-      showToast("File JSON non valido", "❌");
-    }
-    e.target.value = "";
+        showToast("Backup importato", "✅");
+      }
+    }, "Importa");
+    input.value = "";
   };
+  reader.onerror = () => showToast("Impossibile leggere il file", "❌");
   reader.readAsText(file);
 });
 
 // ===================== GRAFICO =====================
 function showChart(index) {
-  const data = loadData();
-  const ex = data[currentDay][index];
-  document.getElementById("chartModalTitle").textContent = `📈 ${ex.name}`;
+  const exercise = dayItems()[index];
+  if (!exercise || exercise.isSection) return;
+  $("chartModalTitle").textContent = `📈 ${exercise.name || "Progressione"}`;
+  if (chartInstance) {
+    chartInstance.destroy();
+    chartInstance = null;
+  }
 
-  if (chartInstance) { chartInstance.destroy(); chartInstance = null; }
-
-  const history = ex.weightHistory || [];
-  const labels = history.map((e, i) => typeof e === "object" && e.date ? e.date : `#${i+1}`);
-  const values = history.map(e => parseFloat(typeof e === "object" ? e.weight : e) || 0);
+  const history = Array.isArray(exercise.weightHistory) ? exercise.weightHistory : [];
+  const points = history
+    .map((entry, position) => ({
+      label: isPlainObject(entry) && entry.date ? entry.date : `#${position + 1}`,
+      value: parseWeight(isPlainObject(entry) ? entry.weight : entry)
+    }))
+    .filter(point => point.value !== null);
 
   openModal("chartModal");
+  const fallback = $("chartFallback");
+  fallback.hidden = true;
+  $("weightChart").hidden = false;
 
-  setTimeout(() => {
-    const ctx = document.getElementById("weightChart").getContext("2d");
-    chartInstance = new Chart(ctx, {
+  if (typeof window.Chart === "undefined" || points.length < 2) {
+    $("weightChart").hidden = true;
+    fallback.hidden = false;
+    fallback.textContent = points.length < 2 ? "Servono almeno due pesi numerici per il grafico." : "Grafico non disponibile offline.";
+    return;
+  }
+
+  requestAnimationFrame(() => {
+    const context = $("weightChart").getContext("2d");
+    chartInstance = new window.Chart(context, {
       type: "line",
       data: {
-        labels,
+        labels: points.map(point => point.label),
         datasets: [{
           label: "Peso (kg)",
-          data: values,
+          data: points.map(point => point.value),
           borderColor: "#2d6a4f",
-          backgroundColor: "rgba(45,106,79,0.08)",
+          backgroundColor: "rgba(45, 106, 79, 0.10)",
           pointBackgroundColor: "#2d6a4f",
-          pointRadius: 5,
-          tension: 0.35,
+          pointRadius: 4,
+          pointHoverRadius: 6,
+          tension: 0.3,
           fill: true
         }]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        interaction: { intersect: false, mode: "index" },
         plugins: { legend: { display: false } },
         scales: {
-          y: { beginAtZero: false, ticks: { font: { family: "'DM Mono'" } } },
-          x: { ticks: { font: { family: "'DM Mono'" } } }
+          y: { beginAtZero: false, ticks: { font: { family: "DM Mono" } } },
+          x: { ticks: { font: { family: "DM Mono" }, maxRotation: 45 } }
         }
       }
     });
-  }, 50);
+  });
 }
 
-document.getElementById("closeChartModal").addEventListener("click", () => {
+$("closeChartModal").addEventListener("click", () => {
   closeModal("chartModal");
-  if (chartInstance) { chartInstance.destroy(); chartInstance = null; }
+  if (chartInstance) {
+    chartInstance.destroy();
+    chartInstance = null;
+  }
 });
 
-// ===================== INIT =====================
+// ===================== TEMA E INIT =====================
+$("colorBtn").addEventListener("click", () => {
+  buildColorGrid();
+  openModal("colorModal");
+});
+$("closeColorModal").addEventListener("click", () => closeModal("colorModal"));
+
+loadSavedColor();
+buildTabs();
 renderExercises();
 updateTimerDisplay();
+
 </script>
 </body>
 </html>
